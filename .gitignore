@@ -1,0 +1,44 @@
+# 환경변수 / 비밀값
+.env
+.env.*
+!.env.example
+
+# API 키 / 인증 정보 / 자격증명
+*.pem
+*.key
+*.pfx
+credentials
+credentials.json
+secrets.json
+aws-credentials*
+.aws/
+
+# 의존성
+node_modules/
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# 빌드 산출물
+dist/
+build/
+out/
+.next/
+
+# AWS / 인프라
+.aws-sam/
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# 로그
+*.log
+npm-debug.log*
+
+# OS / 에디터
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
