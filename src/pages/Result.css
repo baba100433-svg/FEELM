@@ -1,0 +1,58 @@
+/* 결과 페이지 전용 스타일
+   (레이아웃 뼈대 .mood-page / .mood-page__content 등은 MoodSelect.css 공용) */
+
+/* "오늘의 영화 처방" 작은 라벨 */
+.result__eyebrow {
+  color: var(--color-lavender);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.78rem;
+  font-weight: 500;
+  margin-bottom: var(--space-2);
+}
+
+/* 처방 메시지 박스 */
+.result__prescription {
+  max-width: 620px;
+  margin: 0 auto var(--space-6);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  background-color: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-soft);
+}
+
+.result__prescription p {
+  color: var(--color-text);
+  line-height: 1.8;
+}
+.result__prescription p + p {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+}
+
+/* 추천 영화 3편: 가로 3열 */
+.result__movies {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+  text-align: left;
+}
+
+/* ── 반응형 ── */
+
+/* 태블릿: 2열 */
+@media (max-width: 900px) {
+  .result__movies {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 모바일: 1열 (세로로 쌓기) */
+@media (max-width: 600px) {
+  .result__movies {
+    grid-template-columns: 1fr;
+  }
+}

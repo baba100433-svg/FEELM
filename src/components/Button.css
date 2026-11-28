@@ -1,0 +1,38 @@
+/* 버튼 공통 스타일 (모든 페이지에서 동일하게 사용) */
+.btn {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 0.85rem 2rem;
+  border-radius: 999px; /* 알약 모양 */
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    border-color 0.2s ease, color 0.2s ease, filter 0.2s ease;
+}
+
+/* 주 버튼: 라벤더 그라데이션 + 부드러운 그림자 */
+.btn--primary {
+  background: var(--gradient-lavender);
+  color: var(--color-navy-deep);
+  box-shadow: var(--shadow-soft);
+}
+.btn--primary:hover {
+  /* 살짝 떠오르고 라벤더 글로우가 번집니다. */
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft), var(--glow-lavender);
+  filter: brightness(1.05);
+}
+
+/* 보조 버튼: 반투명 유리 + 라벤더 테두리 */
+.btn--ghost {
+  background-color: var(--glass-bg);
+  color: var(--color-text);
+  border-color: var(--color-border);
+  backdrop-filter: var(--glass-blur);
+}
+.btn--ghost:hover {
+  border-color: var(--color-lavender);
+  color: var(--color-lavender);
+  transform: translateY(-2px);
+}

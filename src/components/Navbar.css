@@ -1,0 +1,93 @@
+/* 네비게이션 바: 페이지 위에 떠 있는 반투명 네이비 바 */
+.navbar {
+  position: sticky; /* 스크롤해도 상단에 붙어 있습니다. */
+  top: 0;
+  z-index: 10;
+  background-color: rgba(13, 11, 26, 0.6); /* 반투명 네이비 */
+  backdrop-filter: blur(10px); /* 뒤 배경을 흐리게 (유리 느낌) */
+  border-bottom: 1px solid rgba(185, 166, 255, 0.12);
+}
+
+.navbar__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-2) var(--space-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+/* 왼쪽 브랜드 영역 */
+.navbar__brand {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.navbar__logo-link {
+  display: inline-flex;
+}
+
+.navbar__slogan {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--color-lavender);
+  opacity: 0.85;
+}
+
+/* 오른쪽 메뉴 */
+.navbar__menu {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.navbar__link {
+  background: none;
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--color-text);
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+
+.navbar__link:hover {
+  color: var(--color-lavender);
+}
+
+/* 아직 준비 중인 메뉴는 흐리게 + 커서 기본 */
+.navbar__link--soon {
+  color: var(--color-text-muted);
+  cursor: default;
+}
+.navbar__link--soon:hover {
+  color: var(--color-text-muted);
+}
+
+.navbar__profile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: var(--color-lavender);
+  cursor: default;
+  padding: 0;
+}
+
+/* 모바일: 슬로건을 숨겨 공간을 확보하고 간격을 줄입니다. */
+@media (max-width: 640px) {
+  .navbar__slogan {
+    display: none;
+  }
+  .navbar__menu {
+    gap: var(--space-2);
+  }
+  .navbar__link {
+    font-size: 0.85rem;
+  }
+}

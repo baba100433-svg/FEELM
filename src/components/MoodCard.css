@@ -1,0 +1,66 @@
+/* 감정 카드: 버튼이지만 카드처럼 보이게 꾸밉니다. */
+.mood-card {
+  position: relative; /* 체크 표시를 모서리에 띄우기 위해 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  text-align: center;
+  padding: var(--space-4) var(--space-2);
+  background-color: rgba(26, 20, 48, 0.55); /* 반투명 보라 */
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, border-color 0.2s ease,
+    box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+/* 마우스를 올렸을 때: 살짝 떠오르고 테두리가 라벤더로 */
+.mood-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-lavender-soft);
+  background-color: rgba(43, 33, 74, 0.7);
+}
+
+/* 선택된 카드: 밝은 라벤더 테두리 + 글로우 */
+.mood-card--selected {
+  border-color: var(--color-lavender);
+  box-shadow: 0 0 0 1px var(--color-lavender),
+    0 0 22px rgba(185, 166, 255, 0.45);
+  background-color: rgba(43, 33, 74, 0.85);
+}
+
+/* 아이콘 색 */
+.mood-card__icon {
+  color: var(--color-lavender);
+  margin-bottom: var(--space-1);
+}
+
+.mood-card__name {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.mood-card__desc {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+/* 오른쪽 상단 체크 배지 */
+.mood-card__check {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--color-lavender);
+  color: var(--color-navy-deep);
+}

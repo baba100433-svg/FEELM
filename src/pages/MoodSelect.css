@@ -1,0 +1,107 @@
+/* 페이지 전체 바탕: 시네마틱한 네이비 → 퍼플 그라데이션 */
+.mood-page {
+  min-height: 100vh;
+  /* 여러 겹의 그라데이션으로 "노을 지는 창가" 같은 깊이를 표현합니다.
+     (외부 이미지 대신 CSS만으로 분위기를 냅니다.) */
+  background:
+    radial-gradient(
+      circle at 80% 15%,
+      rgba(227, 150, 120, 0.12),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 20% 80%,
+      rgba(143, 123, 214, 0.18),
+      transparent 45%
+    ),
+    linear-gradient(160deg, var(--color-navy-deep) 0%, #15112b 55%, #0d0b1a 100%);
+}
+
+/* 글자가 배경에 묻히지 않도록 본문 위에 은은한 어두운 오버레이 느낌을
+   주기 위해, 콘텐츠 영역을 가운데로 모으고 여백을 넉넉히 둡니다. */
+.mood-page__stepper {
+  padding: var(--space-4) var(--space-3) var(--space-2);
+}
+
+.mood-page__content {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-2) var(--space-3) var(--space-8);
+  text-align: center;
+
+  /* 페이지가 뜰 때 부드럽게 나타나는 애니메이션 */
+  animation: mood-fade-in 0.5s ease both;
+}
+
+.mood-page__title {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  margin-bottom: var(--space-2);
+}
+
+.mood-page__subtitle {
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-6);
+  line-height: 1.7;
+}
+
+/* 감정 카드 격자: 기본(데스크톱) 4열 */
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.mood-page__actions {
+  display: flex;
+  justify-content: center;
+}
+
+/* 버튼이 둘일 때(이전으로 / 추천 받기): 가운데 모아 나란히 */
+.mood-page__actions--split {
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+/* 비활성 버튼: 흐리게 + 클릭 불가 표시
+   (Button 컴포넌트에 disabled가 걸리면 이 스타일이 적용됩니다.) */
+.mood-page__actions .btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* 등장 애니메이션 정의 */
+@keyframes mood-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── 반응형 ── */
+
+/* 태블릿: 2열 (가로 1024px 이하) */
+@media (max-width: 1024px) {
+  .mood-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 모바일: 2열 유지하되 간격을 줄임 (가로 560px 이하) */
+@media (max-width: 560px) {
+  .mood-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-2);
+  }
+}
+
+/* 움직임을 줄이고 싶은 사용자(접근성)를 위해 애니메이션 끄기 */
+@media (prefers-reduced-motion: reduce) {
+  .mood-page__content {
+    animation: none;
+  }
+}

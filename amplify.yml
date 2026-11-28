@@ -1,0 +1,27 @@
+# AWS Amplify Hosting 빌드 설정
+# ---------------------------------------------------------------------
+# Amplify가 GitHub의 코드를 받아 "어떻게 빌드하고, 무엇을 배포할지"
+# 알려 주는 파일입니다. (Vite + React 기준)
+#
+# - preBuild:  의존성 설치 (npm ci = package-lock.json 기준으로 정확히 설치)
+# - build:     프로덕션 빌드 → dist 폴더 생성
+# - artifacts: 실제로 웹에 올릴 폴더 (Vite는 dist)
+#
+# TMDB 키 같은 환경 변수는 이 파일이 아니라
+# Amplify 콘솔의 "환경 변수(Environment variables)"에 넣습니다.
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - npm ci
+    build:
+      commands:
+        - npm run build
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - node_modules/**/*

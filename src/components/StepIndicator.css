@@ -1,0 +1,76 @@
+/* 단계 표시 전체: 가로로 나란히 */
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  list-style: none;
+  flex-wrap: wrap;
+}
+
+/* 각 단계 묶음 (원 + 라벨 + 연결선) */
+.stepper__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+/* 단계 번호를 담는 원 (기본: 어두움) */
+.stepper__circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--color-purple-deep);
+  border: 1px solid var(--color-border);
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+/* 단계 사이를 잇는 선 */
+.stepper__line {
+  width: 48px;
+  height: 1px;
+  background-color: var(--color-border);
+  margin: 0 var(--space-2);
+}
+
+/* 현재 활성 단계: 밝은 라벤더 원 + 글로우 */
+.stepper__item--active {
+  color: var(--color-lavender);
+}
+.stepper__item--active .stepper__circle {
+  background-color: var(--color-lavender);
+  border-color: var(--color-lavender);
+  color: var(--color-navy-deep);
+  box-shadow: 0 0 16px rgba(185, 166, 255, 0.5);
+}
+
+/* 이미 지나온 단계: 라벤더 테두리만 */
+.stepper__item--done {
+  color: var(--color-lavender-soft);
+}
+.stepper__item--done .stepper__circle {
+  border-color: var(--color-lavender-soft);
+  color: var(--color-lavender-soft);
+}
+
+/* 모바일: 라벨은 숨기고 원과 선만 작게 표시 */
+@media (max-width: 560px) {
+  .stepper__label {
+    display: none;
+  }
+  .stepper__line {
+    width: 28px;
+    margin: 0 var(--space-1);
+  }
+  .stepper__circle {
+    width: 30px;
+    height: 30px;
+  }
+}
