@@ -42,3 +42,6 @@ npm-debug.log*
 Thumbs.db
 .vscode/
 .idea/
+
+# Kiro 개인 설정 (MCP 서버 설정 등 — 개인 환경이라 공유하지 않음)
+.kiro/settings/mcp.json

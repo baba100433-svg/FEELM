@@ -8,7 +8,6 @@ import Button from '../components/Button.jsx'
 import { MOODS } from '../data/moods.js'
 import { DESIRES } from '../data/desires.js'
 import { recommendMovies, buildPrescription } from '../data/recommend.js'
-import { fetchPostersForMovies } from '../services/tmdb.js'
 import './Result.css'
 import './MoodSelect.css' // 공통 레이아웃(.mood-page 등) 재사용
 
@@ -72,28 +71,8 @@ export default function Result() {
   // 3) 상세보기 모달에서 보여 줄 영화 (null이면 닫힘)
   const [detailMovie, setDetailMovie] = useState(null)
 
-  // 4) TMDB에서 받아온 포스터 주소 보관함: { 영화id: 포스터URL }
-  const [posterMap, setPosterMap] = useState({})
-
-  // 추천 영화(movies)가 바뀔 때마다 TMDB에서 포스터를 가져옵니다.
-  // 키가 없거나 실패하면 posterMap이 비어, 기존 대체 배경이 그대로 보입니다.
-  useEffect(() => {
-    if (movies.length === 0) return
-    let cancelled = false // 화면을 떠나면 결과를 버리기 위한 표시
-    fetchPostersForMovies(movies).then((map) => {
-      if (!cancelled) setPosterMap((prev) => ({ ...prev, ...map }))
-    })
-    return () => {
-      cancelled = true
-    }
-  }, [movies])
-
-  // 추천 영화에 TMDB 포스터 주소를 덧씌운 목록을 만듭니다.
-  // 우선순위: TMDB 포스터 → movies.js의 로컬 경로(poster) → (둘 다 없으면 대체 배경)
-  const moviesWithPoster = movies.map((movie) => ({
-    ...movie,
-    poster: posterMap[movie.id] || movie.poster,
-  }))
+  // 포스터 주소는 movies.js에 이미 들어 있으므로 그대로 사용합니다.
+  const moviesWithPoster = movies
 
   // "다른 영화 추천받기": 지금 보이는 3편을 제외하고 다시 추천합니다.
   // 제외 후 남은 영화가 모자라면 제외 목록을 비워 처음부터 다시 돌립니다.

@@ -42,7 +42,7 @@ export const MOVIES = [
     summary:
       '시험과 일, 관계에 지친 혜원이 고향으로 내려와 직접 농사를 짓고 제철 음식을 해 먹으며 사계절을 보내는 이야기. 임순례 감독, 김태리 주연의 잔잔한 힐링 영화.',
     oneLiner: '지친 마음을 사계절의 밥상으로 달래는 영화',
-    poster: '/posters/01-little-forest.jpg',
+    poster: 'https://image.tmdb.org/t/p/w500/gKmPuyjmALswSQUF94PWXoAvkKM.jpg',
     moodTags: ['따뜻함', '잔잔함', '위로', '힐링'],
     moods: ['tired', 'anxious', 'sad'],
     desires: ['comfort', 'healing'],
@@ -58,7 +58,7 @@ export const MOVIES = [
     summary:
       '잡지사에서 사진 필름을 관리하며 상상 속에서만 모험을 꿈꾸던 월터가, 사라진 필름 한 장을 찾아 진짜 세계로 떠나는 여정을 그린 영화.',
     oneLiner: '상상만 하던 사람이 진짜 모험을 떠나는 이야기',
-    poster: '/posters/02-walter-mitty.jpg',
+    poster: 'https://image.tmdb.org/t/p/w500/iAo1hlzsPV9XpYcLQp6Ud065tGO.jpg',
     moodTags: ['용기', '설렘', '성장', '도전'],
     moods: ['tired', 'lonely', 'anxious'],
     desires: ['courage', 'inspiration', 'thrill'],
@@ -74,7 +74,7 @@ export const MOVIES = [
     summary:
       '소녀 라일리의 머릿속에서 기쁨, 슬픔, 버럭, 까칠, 소심이 다섯 감정이 벌이는 이야기를 통해, 슬픔에도 소중한 역할이 있다는 것을 보여 주는 픽사 애니메이션.',
     oneLiner: '내 안의 감정들을 다정하게 들여다보는 영화',
-    poster: '/posters/03-inside-out.jpg',
+    poster: 'https://image.tmdb.org/t/p/w500/2H1TmgdfNtsKlU9jKdeNyYL5y8T.jpg',
     moodTags: ['위로', '공감', '따뜻함', '성장'],
     moods: ['sad', 'angry', 'anxious'],
     desires: ['comfort', 'inspiration', 'healing'],
@@ -90,7 +90,7 @@ export const MOVIES = [
     summary:
       '시간을 되돌릴 수 있는 능력을 가진 팀이 사랑을 이루고, 결국 평범한 하루하루를 소중히 사는 법을 깨닫게 되는 따뜻한 로맨스 영화.',
     oneLiner: '평범한 오늘이 얼마나 소중한지 알려 주는 영화',
-    poster: '/posters/04-about-time.jpg',
+    poster: 'https://image.tmdb.org/t/p/w500/ls6zswrOZVhCXQBh96DlbnLBajM.jpg',
     moodTags: ['따뜻함', '설렘', '위로', '감동'],
     moods: ['lonely', 'sad', 'tired'],
     desires: ['comfort', 'thrill', 'healing'],
@@ -106,7 +106,7 @@ export const MOVIES = [
     summary:
       '배우를 꿈꾸는 미아와 재즈 피아니스트 세바스찬이 사랑에 빠지고, 각자의 꿈과 사랑 사이에서 겪는 선택을 그린 뮤지컬 영화.',
     oneLiner: '꿈과 사랑 사이, 눈부시게 설레는 뮤지컬',
-    poster: '/posters/05-la-la-land.jpg',
+    poster: 'https://image.tmdb.org/t/p/w500/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg',
     moodTags: ['설렘', '꿈', '아련함', '감동'],
     moods: ['happy', 'excited', 'lonely'],
     desires: ['thrill', 'inspiration', 'catharsis'],
@@ -122,7 +122,7 @@ export const MOVIES = [
     summary:
       '누명을 쓰고 감옥에 갇힌 앤디가 희망을 잃지 않고 오랜 시간 끝에 자유를 되찾는 과정을 그린 명작 드라마.',
     oneLiner: '어떤 벽 안에서도 희망을 잃지 않는 이야기',
-    poster: '/posters/06-shawshank.jpg',
+    poster: 'https://image.tmdb.org/t/p/w500/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg',
     moodTags: ['희망', '용기', '감동', '극복'],
     moods: ['sad', 'anxious', 'angry'],
     desires: ['courage', 'inspiration', 'catharsis'],
@@ -138,7 +138,7 @@ export const MOVIES = [
     summary:
       '음악을 사랑하는 소년 미구엘이 죽은 자들의 세상으로 들어가 가족의 비밀과 사랑을 알게 되는 픽사 애니메이션.',
     oneLiner: '기억과 사랑에 관한 눈물 나는 애니메이션',
-    poster: '/posters/07-coco.jpg',
+    poster: 'https://image.tmdb.org/t/p/w500/6Ryitt95xrO8KXuqRGm1fUuNwqF.jpg',
     moodTags: ['감동', '따뜻함', '가족', '눈물'],
     moods: ['sad', 'lonely', 'happy'],
     desires: ['catharsis', 'comfort', 'healing'],
@@ -154,7 +154,7 @@ export const MOVIES = [
     summary:
       '태어날 때부터 거대한 방송 세트에서 살아온 트루먼이, 자신의 삶이 방송이라는 사실을 깨닫고 진짜 세계로 나아가려는 이야기.',
     oneLiner: '진짜 내 삶을 찾아 나서는 이야기',
-    poster: '/posters/08-truman-show.jpg',
+    poster: 'https://image.tmdb.org/t/p/w500/vuza0WqY239yBXOadKlGwJsZJFE.jpg',
     moodTags: ['자유', '용기', '각성', '통찰'],
     moods: ['anxious', 'tired', 'angry'],
     desires: ['courage', 'inspiration'],
@@ -170,7 +170,7 @@ export const MOVIES = [
     summary:
       '재즈 피아니스트를 꿈꾸던 조가 사고로 영혼이 되어, 삶의 의미와 평범한 순간의 가치를 다시 바라보게 되는 픽사 애니메이션.',
     oneLiner: '사는 것 자체의 반짝임을 일깨우는 영화',
-    poster: '/posters/09-soul.jpg',
+    poster: 'https://image.tmdb.org/t/p/w500/hm58Jw4Lw8OIeECIq5qyPYhAeRJ.jpg',
     moodTags: ['위로', '통찰', '잔잔함', '감동'],
     moods: ['tired', 'anxious', 'lonely'],
     desires: ['healing', 'inspiration', 'comfort'],
@@ -186,7 +186,7 @@ export const MOVIES = [
     summary:
       '실연으로 무너진 싱어송라이터 그레타와, 바닥까지 내려간 음반 제작자 댄이 뉴욕의 거리에서 함께 음악을 만들며 다시 일어서는 이야기. 존 카니 감독 작품.',
     oneLiner: '다시 시작할 용기를 주는 음악 영화',
-    poster: '/posters/10-begin-again.jpg',
+    poster: 'https://image.tmdb.org/t/p/w500/qx4HXHXt528hS4rwePZbZo20xqZ.jpg',
     moodTags: ['위로', '설렘', '회복', '음악'],
     moods: ['sad', 'tired', 'lonely'],
     desires: ['courage', 'healing', 'comfort'],
@@ -202,7 +202,7 @@ export const MOVIES = [
     summary:
       '전쟁에서 돌아온 아들의 실종을 추적하는 아버지의 이야기를 통해 전쟁의 상처를 조용히 들여다보는 드라마.',
     oneLiner: '조용히 가라앉는 묵직한 드라마',
-    poster: '/posters/11-in-the-valley-of-elah.jpg',
+    poster: 'https://image.tmdb.org/t/p/w500/ufCkeypovY01Dm123I2aPvGUA5H.jpg',
     moodTags: ['묵직함', '통찰', '먹먹함'],
     moods: ['angry', 'sad'],
     desires: ['catharsis', 'inspiration'],
@@ -218,7 +218,7 @@ export const MOVIES = [
     summary:
       '전설적인 호텔 지배인 구스타브와 벨보이 제로가 명화 도난 사건에 휘말리며 벌어지는, 웨스 앤더슨 특유의 유쾌하고 아기자기한 모험극.',
     oneLiner: '보기만 해도 기분 좋아지는 유쾌한 모험',
-    poster: '/posters/12-grand-budapest.jpg',
+    poster: 'https://image.tmdb.org/t/p/w500/eWdyYQreja6JGCzqHWXpWHDrrPo.jpg',
     moodTags: ['유쾌함', '경쾌함', '위트', '즐거움'],
     moods: ['happy', 'tired', 'angry'],
     desires: ['joy', 'excitement'],
@@ -234,7 +234,7 @@ export const MOVIES = [
     summary:
       '허풍 가득한 이야기를 늘어놓던 아버지의 삶을, 아들이 뒤늦게 이해하게 되는 팀 버튼 감독의 환상적인 드라마.',
     oneLiner: '허풍 같던 삶이 결국 사랑이었던 이야기',
-    poster: '/posters/13-big-fish.jpg',
+    poster: 'https://image.tmdb.org/t/p/w500/tjK063yCgaBAluVU72rZ6PKPH2l.jpg',
     moodTags: ['따뜻함', '감동', '상상', '눈물'],
     moods: ['lonely', 'sad', 'tired'],
     desires: ['catharsis', 'comfort', 'inspiration'],
@@ -250,7 +250,7 @@ export const MOVIES = [
     summary:
       '황폐해진 지구를 떠나 인류의 새 터전을 찾아 우주로 향하는 탐험대의 여정과, 시간을 넘는 부녀의 사랑을 그린 크리스토퍼 놀란 감독의 SF.',
     oneLiner: '우주를 가로지르는 압도적인 스케일의 SF',
-    poster: '/posters/14-interstellar.jpg',
+    poster: 'https://image.tmdb.org/t/p/w500/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg',
     moodTags: ['웅장함', '몰입', '긴장감', '감동'],
     moods: ['excited', 'happy', 'anxious'],
     desires: ['excitement', 'thrill', 'inspiration'],
@@ -266,7 +266,7 @@ export const MOVIES = [
     summary:
       '황폐한 사막 세계에서 폭주하는 추격전을 쉼 없이 몰아붙이는, 조지 밀러 감독의 고강도 액션 영화.',
     oneLiner: '멈추지 않고 질주하는 극강의 액션',
-    poster: '/posters/15-mad-max-fury-road.jpg',
+    poster: 'https://image.tmdb.org/t/p/w500/ulcAi4dKpAjHwYGS08vNyx9H6I9.jpg',
     moodTags: ['강렬함', '폭발적', '긴장감', '카타르시스'],
     moods: ['angry', 'tired', 'excited'],
     desires: ['excitement', 'thrill', 'catharsis'],
@@ -282,7 +282,7 @@ export const MOVIES = [
     summary:
       '삶에 지친 리즈가 이탈리아·인도·발리를 여행하며 음식과 명상, 사랑을 통해 자신을 다시 찾아가는 이야기.',
     oneLiner: '나를 다시 찾아 떠나는 여행 같은 영화',
-    poster: '/posters/16-eat-pray-love.jpg',
+    poster: 'https://image.tmdb.org/t/p/w500/gjR5zUeMGV6UNqtI0OuzqrLQcjU.jpg',
     moodTags: ['힐링', '여유', '성찰', '위로'],
     moods: ['tired', 'lonely', 'anxious'],
     desires: ['healing', 'comfort', 'inspiration'],
