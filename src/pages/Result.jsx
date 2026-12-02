@@ -85,6 +85,18 @@ export default function Result() {
     setMovies(next)
   }
 
+  // "이 영화로 처방받기": 고른 영화 + 감정 정보를 들고 처방전 페이지로 이동합니다.
+  // 처방전 페이지에서 "약 짓는 중" 로딩 후 종이 처방전을 보여 줍니다.
+  function handlePrescribe(movie) {
+    navigate('/prescription', {
+      state: {
+        currentMood: currentMoodId,
+        desiredMood: desiredMoodId,
+        movieId: movie.id,
+      },
+    })
+  }
+
   // 감정 선택 정보가 아예 없으면(직접 주소로 들어온 경우) 안내만 보여 줍니다.
   if (!currentMood || !desiredMood) {
     return (
@@ -132,6 +144,11 @@ export default function Result() {
           ))}
         </div>
 
+        <p className="result__pick-hint">
+          마음에 드는 영화의 <strong>이 영화로 처방받기</strong>를 누르면
+          오늘의 영화 처방전을 받을 수 있어요.
+        </p>
+
         {/* 추천 영화 3편 (포스터 주소가 덧씌워진 목록 사용) */}
         <section className="result__movies" aria-label="추천 영화">
           {moviesWithPoster.map((movie, index) => (
@@ -140,6 +157,7 @@ export default function Result() {
               movie={movie}
               isBest={index === 0} // 첫 번째는 BEST PICK
               onClick={() => setDetailMovie(movie)}
+              onPrescribe={handlePrescribe}
             />
           ))}
         </section>

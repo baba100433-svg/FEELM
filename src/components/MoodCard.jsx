@@ -1,44 +1,27 @@
-import {
-  Check,
-  // 1단계(현재 기분)에서 쓰는 아이콘
-  Smile,
-  BatteryLow,
-  Frown,
-  Angry,
-  Heart,
-  Leaf,
-  User,
-  CloudRain,
-  // 2단계(원하는 감정)에서 쓰는 아이콘
-  HeartHandshake,
-  Laugh,
-  Sparkles,
-  Flame,
-  Lightbulb,
-  Zap,
-} from 'lucide-react'
+import { Check } from 'lucide-react'
 import './MoodCard.css'
 
-// 감정 이름(문자열)과 실제 아이콘 컴포넌트를 연결하는 표입니다.
-// 필요한 아이콘만 콕 집어 불러오므로 앱이 가벼워집니다.
-// (moods.js / desires.js의 icon 값과 이 표의 키가 같아야 합니다.)
-const ICONS = {
-  // 현재 기분용
-  Smile,
-  BatteryLow,
-  Frown,
-  Angry,
-  Heart,
-  Leaf,
-  User,
-  CloudRain,
-  // 원하는 감정용
-  HeartHandshake,
-  Laugh,
-  Sparkles,
-  Flame,
-  Lightbulb,
-  Zap,
+// 감정 id → 귀여운 이모지 표.
+// moods.js / desires.js의 id와 키가 같아야 합니다.
+const EMOJI = {
+  // 현재 기분 (moods.js)
+  happy: '😊',
+  tired: '😮‍💨',
+  sad: '🥺',
+  angry: '😤',
+  excited: '😍',
+  calm: '😌',
+  lonely: '🧸',
+  anxious: '🌧️',
+  // 원하는 감정 (desires.js)
+  comfort: '🤗',
+  healing: '🍃',
+  joy: '😆',
+  thrill: '💓',
+  courage: '🔥',
+  catharsis: '💧',
+  inspiration: '💡',
+  excitement: '⚡',
 }
 
 // 감정 선택 카드 하나를 그리는 컴포넌트입니다.
@@ -46,10 +29,8 @@ const ICONS = {
 // - isSelected: 이 카드가 선택된 상태인지 (true/false)
 // - onSelect:   카드를 눌렀을 때 실행할 함수 (부모가 넘겨 줍니다)
 export default function MoodCard({ mood, isSelected, onSelect }) {
-  // mood.icon 은 'Smile' 같은 문자열입니다.
-  // 위 표(ICONS)에서 그 이름의 아이콘 컴포넌트를 꺼냅니다.
-  // 혹시 이름이 틀려 못 찾으면 기본 아이콘(Smile)을 씁니다.
-  const IconComponent = ICONS[mood.icon] || Smile
+  // mood.id 로 귀여운 이모지를 찾습니다. 없으면 기본 웃는 얼굴.
+  const emoji = EMOJI[mood.id] || '😊'
 
   return (
     <button
@@ -65,9 +46,9 @@ export default function MoodCard({ mood, isSelected, onSelect }) {
         </span>
       )}
 
-      {/* 감정 아이콘 */}
-      <span className="mood-card__icon">
-        <IconComponent size={38} strokeWidth={1.5} />
+      {/* 감정 이모지 */}
+      <span className="mood-card__emoji" aria-hidden="true">
+        {emoji}
       </span>
 
       {/* 감정 이름과 설명 */}

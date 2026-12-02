@@ -1,20 +1,6 @@
-/* 페이지 전체 바탕: 시네마틱한 네이비 → 퍼플 그라데이션 */
+/* 페이지 전체 바탕: 밝은 하늘(body 배경)을 그대로 사용 */
 .mood-page {
   min-height: 100vh;
-  /* 여러 겹의 그라데이션으로 "노을 지는 창가" 같은 깊이를 표현합니다.
-     (외부 이미지 대신 CSS만으로 분위기를 냅니다.) */
-  background:
-    radial-gradient(
-      circle at 80% 15%,
-      rgba(227, 150, 120, 0.12),
-      transparent 40%
-    ),
-    radial-gradient(
-      circle at 20% 80%,
-      rgba(143, 123, 214, 0.18),
-      transparent 45%
-    ),
-    linear-gradient(160deg, var(--color-navy-deep) 0%, #15112b 55%, #0d0b1a 100%);
 }
 
 /* 글자가 배경에 묻히지 않도록 본문 위에 은은한 어두운 오버레이 느낌을

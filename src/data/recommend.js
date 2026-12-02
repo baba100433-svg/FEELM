@@ -136,3 +136,26 @@ export function buildPrescription(currentMood, desiredMood) {
     '당신에게 어울리는 영화 한 편을 준비했어요.'
   return `${moodLine}\n${desireLine}`
 }
+
+// ---------------------------------------------------------------------
+// 오늘의 영화 처방전 (처방전 카드용)
+// ---------------------------------------------------------------------
+// 결과 화면 상단의 "처방전 카드"에 들어갈 내용을 한 번에 만들어 줍니다.
+// 사용자가 추천 영화 3편 중 하나를 "처방받을 영화"로 고르면,
+// 그 영화를 받아 아래 조각들을 조립해 돌려줍니다.
+//   - moodLine:   현재 기분에 대한 공감 한마디
+//   - desireLine: 원하는 감정에 대한 처방 한마디
+//   - movie:      처방으로 고른 영화 (제목·연도·장르·추천 이유 등 포함)
+// 규칙 기반 매핑이며, 외부 AI 모델을 사용하지 않습니다.
+export function buildPrescriptionCard(currentMood, desiredMood, movie) {
+  const moodLine = MOOD_LINES[currentMood] || '오늘 하루, 어떤 마음이신가요?'
+  const desireLine =
+    DESIRE_LINES[desiredMood] ||
+    '당신에게 어울리는 영화 한 편을 준비했어요.'
+
+  return {
+    moodLine, // 공감 문장
+    desireLine, // 처방 문장
+    movie, // 처방으로 고른 영화 (없을 수도 있음 → 화면에서 방어)
+  }
+}

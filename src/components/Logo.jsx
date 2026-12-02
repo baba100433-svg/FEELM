@@ -1,11 +1,24 @@
 import './Logo.css'
 
 // FEELM 로고(워드마크) 컴포넌트입니다.
-// 글자 'FEEL'은 기본 색, 'M'은 금빛 포인트로 강조합니다.
+// 각 글자를 "네모 블록(컷아웃 레터링)"으로 그려 키치한 느낌을 줍니다.
+// 블록 색은 하늘색 / 노랑 / 핑크를 번갈아 씁니다.
+const LETTERS = [
+  { ch: 'F', tone: 'a' },
+  { ch: 'E', tone: 'b' },
+  { ch: 'E', tone: 'c' },
+  { ch: 'L', tone: 'a' },
+  { ch: 'M', tone: 'b' },
+]
+
 export default function Logo() {
   return (
     <span className="logo" aria-label="FEELM">
-      FEEL<span className="logo__accent">M</span>
+      {LETTERS.map((l, i) => (
+        <span key={i} className={`logo__box logo__box--${l.tone}`}>
+          {l.ch}
+        </span>
+      ))}
     </span>
   )
 }

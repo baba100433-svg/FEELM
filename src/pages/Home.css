@@ -9,21 +9,103 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background:
-    radial-gradient(
-      circle at 85% 10%,
-      rgba(227, 166, 214, 0.16),
-      transparent 42%
-    ),
-    radial-gradient(
-      circle at 10% 90%,
-      rgba(143, 123, 214, 0.2),
-      transparent 48%
-    ),
-    linear-gradient(170deg, #15112b 0%, var(--color-navy-deep) 60%, #0b0916 100%);
+  position: relative;
+  overflow: hidden; /* 흩날리는 장식이 화면 밖으로 새지 않게 */
+  /* 배경은 body(밝은 하늘)를 그대로 보여 줍니다. */
 }
 
-/* 히어로·푸터 등 내부 콘텐츠를 가운데로 모으는 공통 폭 */
+/* ── 배경 장식: 흩날리는 구름·별·하트 (홈 전용) ── */
+.home__sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0; /* 콘텐츠(아래 relative 요소들)보다 뒤 */
+  pointer-events: none; /* 클릭을 방해하지 않음 */
+  overflow: hidden;
+}
+
+.home__floaty {
+  position: absolute;
+  top: -8%; /* 화면 위에서 시작해 아래로 떨어짐 */
+  filter: drop-shadow(0 4px 8px rgba(58, 130, 200, 0.18));
+  animation-name: home-fall;
+  animation-timing-function: linear; /* 낙하는 일정한 속도 */
+  animation-iteration-count: infinite;
+  animation-fill-mode: both; /* 음수 delay로 "이미 떨어지는 중" 시작 */
+  will-change: transform, opacity;
+}
+
+/* CSS 비눗방울: 투명한 구체 + 하이라이트 + 옅은 무지갯빛 */
+.home__bubble {
+  border-radius: 50%;
+  /* 왼쪽 위에서 비치는 빛 + 전체적으로 투명한 하늘빛 */
+  background:
+    radial-gradient(
+      circle at 32% 28%,
+      rgba(255, 255, 255, 0.9) 0%,
+      rgba(255, 255, 255, 0.25) 12%,
+      rgba(255, 255, 255, 0) 30%
+    ),
+    radial-gradient(
+      circle at 70% 75%,
+      rgba(255, 158, 196, 0.22) 0%,
+      rgba(138, 212, 255, 0.18) 45%,
+      rgba(255, 255, 255, 0) 72%
+    );
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow:
+    inset 0 0 12px rgba(255, 255, 255, 0.5),
+    0 4px 10px rgba(58, 130, 200, 0.15);
+}
+/* 작은 반짝이 하이라이트 점 */
+.home__bubble::after {
+  content: '';
+  position: absolute;
+  top: 20%;
+  left: 24%;
+  width: 22%;
+  height: 22%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  filter: blur(0.5px);
+}
+
+/* 꽃잎처럼: 위에서 아래로 떨어지며 좌우로 살랑살랑, 빙글빙글 회전 */
+@keyframes home-fall {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  25% {
+    transform: translateY(28vh) translateX(34px) rotate(90deg);
+  }
+  50% {
+    transform: translateY(52vh) translateX(-26px) rotate(180deg);
+  }
+  75% {
+    transform: translateY(76vh) translateX(30px) rotate(270deg);
+  }
+  90% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(108vh) translateX(-10px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* 움직임을 줄이고 싶은 사용자(접근성)는 흩날림을 끕니다. */
+@media (prefers-reduced-motion: reduce) {
+  .home__floaty {
+    animation: none;
+    display: none;
+  }
+}
+
+/* 히어로·푸터 등 내부 콘텐츠를 가운데로 모으는 공통 폭.
+   z-index로 배경 장식(.home__sky) 위에 오게 합니다. */
 .hero,
 .steps,
 .home__footer {
@@ -32,6 +114,8 @@
   margin: 0 auto;
   padding-left: var(--space-3);
   padding-right: var(--space-3);
+  position: relative;
+  z-index: 1;
 }
 
 /* ── 히어로 ── */
@@ -50,19 +134,25 @@
 }
 
 .hero__eyebrow {
-  color: var(--color-lavender);
+  display: inline-block;
+  color: #fff;
+  background: var(--gradient-pink);
   text-transform: uppercase;
-  letter-spacing: 0.25em;
-  font-size: 0.8rem;
-  font-weight: 500;
+  letter-spacing: 0.2em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 999px;
   margin-bottom: var(--space-3);
+  box-shadow: 0 4px 10px rgba(255, 158, 196, 0.4);
 }
 
 .hero__title {
   font-size: clamp(2.4rem, 6vw, 4.2rem);
   margin-bottom: var(--space-2);
-  /* 제목에 은은한 라벤더 글로우 */
-  text-shadow: 0 2px 30px rgba(185, 166, 255, 0.25);
+  color: var(--color-sky-deep);
+  /* 흰 외곽선 느낌으로 또렷하게 (키치) */
+  text-shadow: 2px 2px 0 #fff, -1px -1px 0 #fff, 0 6px 18px rgba(58, 160, 255, 0.3);
 }
 
 .hero__slogan {
@@ -95,26 +185,46 @@
 }
 
 .step {
-  background-color: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--color-border);
+  background-color: #ffffff;
+  border: 2px solid #fff;
   border-radius: var(--radius);
   padding: var(--space-4);
   box-shadow: var(--shadow-soft);
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.step:nth-child(2) {
+  background-color: var(--color-yellow-soft);
+}
+.step:nth-child(3) {
+  background-color: var(--color-pink-soft);
 }
 
 .step:hover {
-  transform: translateY(-4px);
-  border-color: var(--color-lavender-soft);
+  transform: translateY(-5px) rotate(-1deg);
+  box-shadow: var(--shadow-soft), var(--glow-lavender);
 }
 
 .step__num {
-  display: block;
-  font-family: var(--font-serif);
-  font-size: 1.5rem;
-  color: var(--color-lavender);
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: #fff;
+  background: var(--gradient-sky);
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  text-align: center;
+  border-radius: 50%;
   margin-bottom: var(--space-2);
+  box-shadow: 0 4px 10px rgba(58, 160, 255, 0.35);
+}
+.step:nth-child(2) .step__num {
+  background: var(--gradient-yellow);
+  color: #8a6d00;
+}
+.step:nth-child(3) .step__num {
+  background: var(--gradient-pink);
 }
 
 .step__title {

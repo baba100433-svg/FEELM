@@ -3,10 +3,11 @@ import { Film, Star } from 'lucide-react'
 import './MovieCard.css'
 
 // 추천 영화 한 편을 보여 주는 카드입니다.
-// - movie:   영화 데이터 하나
-// - isBest:  첫 번째 추천이면 true → "오늘의 BEST PICK" 강조
-// - onClick: 카드를 눌렀을 때 실행할 함수 (상세 보기)
-export default function MovieCard({ movie, isBest = false, onClick }) {
+// - movie:       영화 데이터 하나
+// - isBest:      첫 번째 추천이면 true → "오늘의 BEST PICK" 강조
+// - onClick:     카드를 눌렀을 때 실행할 함수 (상세 보기)
+// - onPrescribe: "이 영화로 처방받기" 버튼을 눌렀을 때 실행할 함수
+export default function MovieCard({ movie, isBest = false, onClick, onPrescribe }) {
   // 포스터 이미지가 잘 떴는지 / 실패했는지를 기억합니다.
   //   - imgLoaded: 이미지가 성공적으로 로드되면 true (부드럽게 나타남)
   //   - imgFailed: 이미지 로드에 실패하면 true
@@ -66,6 +67,20 @@ export default function MovieCard({ movie, isBest = false, onClick }) {
         {/* 상세보기 버튼 (카드 클릭과 같은 동작) */}
         <button type="button" className="movie-card__detail-btn">
           영화 상세보기 →
+        </button>
+
+        {/* 이 영화로 처방받기 버튼
+            카드 클릭(상세보기)으로 번지지 않도록 stopPropagation 합니다.
+            누르면 처방전 페이지로 이동합니다. */}
+        <button
+          type="button"
+          className="movie-card__prescribe-btn"
+          onClick={(e) => {
+            e.stopPropagation()
+            onPrescribe?.(movie)
+          }}
+        >
+          이 영화로 처방받기
         </button>
       </div>
     </article>

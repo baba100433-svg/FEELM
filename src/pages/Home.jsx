@@ -14,8 +14,62 @@ export default function Home() {
     navigate('/select')
   }
 
+  // 배경에 흩날릴 장식들 (구름·별로 통일).
+  // 홈 화면에만 쓰며, 내용이 아니라 장식이라 aria-hidden 처리합니다.
+  // - start: 화면 세로 어디에서 시작할지(%). 처음부터 곳곳에 퍼져 보이게 함.
+  // - delay가 음수면 "이미 진행 중"인 상태로 시작해 기다림 없이 바로 보입니다.
+  // 꽃잎처럼 위에서 아래로 살랑살랑 떨어지는 장식들 (연핑크 하트 + 별).
+  // - left: 가로 위치(%)
+  // - delay가 음수면 "이미 떨어지는 중"으로 시작해 기다림 없이 보입니다.
+  // - dur: 한 번 떨어지는 데 걸리는 시간 (클수록 천천히)
+  // 배경 장식 (홈 전용). type이 'bubble'이면 CSS로 그린 투명 비눗방울,
+  // 그 외에는 이모지(e)를 그립니다.
+  const floaties = [
+    { type: 'bubble', left: '10%', size: '2.2rem', delay: '-3s', dur: '12s' },
+    { type: 'emoji', e: '⭐', left: '24%', size: '1.4rem', delay: '-7s', dur: '10s' },
+    { type: 'bubble', left: '38%', size: '2.8rem', delay: '-2s', dur: '13s' },
+    { type: 'bubble', left: '54%', size: '1.7rem', delay: '-8s', dur: '9s' },
+    { type: 'emoji', e: '⭐', left: '68%', size: '1.3rem', delay: '-5s', dur: '11s' },
+    { type: 'bubble', left: '80%', size: '2.4rem', delay: '-1s', dur: '14s' },
+    { type: 'bubble', left: '92%', size: '1.9rem', delay: '-9s', dur: '10s' },
+  ]
+
   return (
     <div className="home">
+      {/* 배경 장식: 천천히 떠오르며 흩날리는 구름·별·하트 (홈 전용) */}
+      <div className="home__sky" aria-hidden="true">
+        {floaties.map((f, i) =>
+          f.type === 'bubble' ? (
+            // CSS 비눗방울 (투명 + 하이라이트)
+            <span
+              key={i}
+              className="home__floaty home__bubble"
+              style={{
+                left: f.left,
+                width: f.size,
+                height: f.size,
+                animationDelay: f.delay,
+                animationDuration: f.dur,
+              }}
+            />
+          ) : (
+            // 이모지 장식 (구름·별)
+            <span
+              key={i}
+              className="home__floaty"
+              style={{
+                left: f.left,
+                fontSize: f.size,
+                animationDelay: f.delay,
+                animationDuration: f.dur,
+              }}
+            >
+              {f.e}
+            </span>
+          )
+        )}
+      </div>
+
       {/* 감정 선택 페이지와 동일한 네비게이션 바 */}
       <Navbar />
 

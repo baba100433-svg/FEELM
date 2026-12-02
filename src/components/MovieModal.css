@@ -36,13 +36,14 @@
   height: 36px;
   border-radius: 50%;
   border: none;
-  background-color: rgba(0, 0, 0, 0.35);
+  background-color: rgba(255, 255, 255, 0.85);
   color: var(--color-text);
+  box-shadow: 0 2px 8px rgba(58, 130, 200, 0.25);
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
 .modal__close:hover {
-  background-color: rgba(185, 166, 255, 0.3);
+  background-color: var(--color-pink-soft);
 }
 
 /* 상단 포스터(대체 배경 + 실제 포스터 겹침) */
@@ -54,9 +55,9 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-1);
-  color: var(--color-lavender);
-  background: linear-gradient(150deg, #241b45 0%, #1a1430 60%, #120e24 100%);
-  font-family: var(--font-serif);
+  color: var(--color-sky-deep);
+  background: linear-gradient(150deg, #d6f0ff 0%, #eaf8ff 60%, #fff3bf 115%);
+  font-family: var(--font-display);
   font-size: 1.2rem;
   overflow: hidden;
 }

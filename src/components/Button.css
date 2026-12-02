@@ -11,10 +11,11 @@
     border-color 0.2s ease, color 0.2s ease, filter 0.2s ease;
 }
 
-/* 주 버튼: 라벤더 그라데이션 + 부드러운 그림자 */
+/* 주 버튼: 하늘색 그라데이션 + 부드러운 그림자 */
 .btn--primary {
   background: var(--gradient-lavender);
-  color: var(--color-navy-deep);
+  color: #ffffff;
+  font-weight: 700;
   box-shadow: var(--shadow-soft);
 }
 .btn--primary:hover {

@@ -8,59 +8,78 @@
 
 :root {
   /* =================================================================
-     FEELM 시네마틱 디자인 시스템
+     FEELM 디자인 시스템 (Y2K / 키치 · 밝은 하늘색 톤)
      -----------------------------------------------------------------
-     컨셉: "해 질 녘의 네이비 도시 + 라벤더 빛". 독립영화 플랫폼 같은
-     차분하고 세련된 분위기. 모든 페이지(메인 / 감정 선택 / 결과)가
-     이 변수들만 사용해 하나의 서비스처럼 보이도록 합니다.
+     컨셉: "맑은 하늘 + 구름 + 노란 포인트". 프루티거 에어로 감성의
+     밝고 통통 튀는 분위기. 모든 페이지가 이 변수들만 사용해
+     하나의 서비스처럼 보이도록 합니다.
+
+     ⚠️ 색 변수 "이름"은 기존 코드와의 호환을 위해 그대로 둡니다.
+        (예: --color-navy-deep 는 이제 밝은 하늘 배경을 가리킵니다.
+         2단계에서 페이지별 CSS를 정리하며 이름도 점차 맞춥니다.)
      ================================================================= */
 
-  /* ----- 바탕(네이비·퍼플) ----- */
-  --color-navy-deep: #0d0b1a;       /* 가장 깊은 네이비 (페이지 바닥) */
-  --color-navy: #15112b;            /* 기본 네이비 */
-  --color-purple-deep: #1a1430;     /* 깊은 보라 (네비 배경 등) */
-  --color-bg: var(--color-navy-deep); /* 기본 배경 */
-  --color-surface: #1c1836;         /* 불투명이 필요한 표면 */
+  /* ----- 바탕(하늘색·흰색) ----- */
+  --color-sky-deep: #4db8ff;        /* 진한 하늘색 (포인트 배경) */
+  --color-sky: #8ad4ff;             /* 기본 하늘색 */
+  --color-sky-soft: #d6f0ff;        /* 연한 하늘 (카드/표면) */
+  --color-cream: #ffffff;           /* 흰색 표면 */
 
-  /* ----- 글자 ----- */
-  --color-text: #f4f2fb;            /* 기본 글자 (밝은 화이트) */
-  --color-text-muted: #b6b2cc;     /* 보조 글자 (밝은 회색-라벤더) */
+  /* 하위 호환 별칭: 예전 어두운 변수명을 밝은 값으로 연결 */
+  --color-navy-deep: #cdeeff;       /* (구 배경명) 밝은 하늘 바닥 */
+  --color-navy: #b3e4ff;
+  --color-purple-deep: #e6f6ff;     /* (구 카드 배경명) 아주 연한 하늘 */
+  --color-bg: var(--color-navy-deep);
+  --color-surface: #ffffff;
 
-  /* ----- 포인트(라벤더·핑크) ----- */
-  --color-lavender: #b9a6ff;        /* 밝은 라벤더 (주 포인트) */
-  --color-lavender-soft: #8f7bd6;   /* 조금 더 진한 라벤더 */
-  --color-pink: #e3a6d6;            /* 은은한 핑크 (보조 포인트) */
+  /* ----- 글자 (어두운 네이비-그레이) ----- */
+  --color-text: #1c3d5a;            /* 기본 글자 (딥 블루그레이) */
+  --color-text-muted: #6b8aa6;      /* 보조 글자 */
 
-  /* 하위 호환용 별칭: 예전 코드가 --color-accent 를 참조해도
-     이제 라벤더로 보이게 연결해 둡니다. (금빛은 더 이상 쓰지 않음) */
+  /* ----- 포인트 (하늘색 주 / 노랑·핑크 보조) ----- */
+  --color-lavender: #3aa0ff;        /* (구 주 포인트명) → 하늘색 */
+  --color-lavender-soft: #2a7fd4;   /* 진한 하늘 */
+  --color-yellow: #ffd43b;          /* 노랑 포인트 */
+  --color-yellow-soft: #fff3bf;     /* 연노랑 */
+  --color-pink: #ff9ec4;            /* 핑크 포인트 */
+  --color-pink-soft: #ffe0ec;       /* 연핑크 */
+  --color-pink-deep: #ff7a9c;       /* 진한 핑크 (도장 등) */
+
   --color-accent: var(--color-lavender);
   --color-accent-soft: var(--color-lavender-soft);
 
   /* ----- 경계선 / 유리 표면 ----- */
-  --color-border: rgba(185, 166, 255, 0.14); /* 은은한 라벤더 테두리 */
-  --glass-bg: rgba(28, 22, 54, 0.55);         /* 반투명 유리 카드 바탕 */
-  --glass-blur: blur(12px);                   /* 유리 흐림 효과 */
+  --color-border: rgba(58, 160, 255, 0.25);   /* 하늘색 테두리 */
+  --glass-bg: rgba(255, 255, 255, 0.72);       /* 반투명 흰 카드 */
+  --glass-blur: blur(10px);
 
   /* ----- 버튼 그라데이션 / 그림자 ----- */
-  --gradient-lavender: linear-gradient(135deg, #b9a6ff 0%, #8f7bd6 55%, #e3a6d6 115%);
-  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.35);
-  --glow-lavender: 0 0 22px rgba(185, 166, 255, 0.45);
+  --gradient-lavender: linear-gradient(135deg, #8ad4ff 0%, #3aa0ff 65%, #7bc6ff 115%);
+  --gradient-sky: linear-gradient(135deg, #8ad4ff 0%, #3aa0ff 100%);
+  --gradient-yellow: linear-gradient(135deg, #fff3bf 0%, #ffd43b 100%);
+  --gradient-pink: linear-gradient(135deg, #ffd6e6 0%, #ff9ec4 100%);
+  /* 하늘→핑크로 번지는 키치 그라데이션 (포인트) */
+  --gradient-candy: linear-gradient(135deg, #8ad4ff 0%, #b8a6ff 50%, #ff9ec4 100%);
+  --shadow-soft: 0 10px 28px rgba(58, 130, 200, 0.22);
+  --glow-lavender: 0 0 20px rgba(58, 160, 255, 0.35);
 
   /* ----- 글꼴 ----- */
-  --font-serif: 'Playfair Display', Georgia, serif; /* 제목/카피용 */
-  --font-sans: 'Noto Sans KR', system-ui, sans-serif; /* 본문용 */
+  /* (구 serif 변수명) → 둥근 키치 폰트(Jua)로 연결 */
+  --font-serif: 'Jua', 'Pretendard Variable', Pretendard, system-ui, sans-serif;
+  --font-display: 'Jua', 'Pretendard Variable', Pretendard, sans-serif;
+  --font-sans: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
 
   /* ----- 간격 (8px 기준) ----- */
-  --space-1: 0.5rem;   /* 8px */
-  --space-2: 1rem;     /* 16px */
-  --space-3: 1.5rem;   /* 24px */
-  --space-4: 2rem;     /* 32px */
-  --space-6: 3rem;     /* 48px */
-  --space-8: 4rem;     /* 64px */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-6: 3rem;
+  --space-8: 4rem;
 
   /* ----- 레이아웃 ----- */
-  --max-width: 1080px; /* 콘텐츠 최대 너비 */
-  --radius: 14px;      /* 모서리 둥글기 */
+  --max-width: 1080px;
+  --radius: 18px;      /* 더 둥글게 (키치 감성) */
 }
 
 /* ----- 기본 리셋: 브라우저 기본 여백/박스 계산 방식을 통일 ----- */
@@ -78,26 +97,27 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--color-navy-deep);
+  background-color: #bfeaff;
   color: var(--color-text);
   line-height: 1.6;
-  font-weight: 300;
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
-  /* 라벤더 빛이 위에서 은은히 번지는 기본 바탕 */
-  background-image: radial-gradient(
-    circle at 50% -10%,
-    rgba(185, 166, 255, 0.1),
-    transparent 55%
-  );
+  /* 맑은 하늘: 밝은 하늘색 + 햇살 노랑 + 은은한 핑크 구름 */
+  background-image:
+    radial-gradient(circle at 85% 8%, rgba(255, 212, 59, 0.35), transparent 38%),
+    radial-gradient(circle at 12% 88%, rgba(255, 158, 196, 0.28), transparent 42%),
+    linear-gradient(180deg, #8ad4ff 0%, #c3ecff 45%, #eaf8ff 100%);
+  background-attachment: fixed;
   min-height: 100vh;
 }
 
 h1,
 h2,
 h3 {
-  font-family: var(--font-serif);
-  font-weight: 600;
-  line-height: 1.2;
+  font-family: var(--font-display);
+  font-weight: 400; /* Jua는 단일 굵기 */
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 
 a {
