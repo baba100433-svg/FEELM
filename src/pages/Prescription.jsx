@@ -2,8 +2,11 @@ import { useState, useEffect } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { MOODS } from '../data/moods.js'
 import { DESIRES } from '../data/desires.js'
-import { MOVIES } from '../data/movies.js'
-import { buildPrescriptionCard } from '../data/recommend.js'
+import { buildPrescriptionCard, findMovie } from '../data/recommend.js'
+import {
+  savePrescription,
+  recordPrescriptionShare,
+} from '../services/userStore.js'
 import Button from '../components/Button.jsx'
 import Logo from '../components/Logo.jsx'
 import './Prescription.css'
@@ -34,6 +37,13 @@ function todayString() {
   const d = new Date()
   const p = (n) => String(n).padStart(2, '0')
   return `${d.getFullYear()}. ${p(d.getMonth() + 1)}. ${p(d.getDate())}.`
+}
+
+// 다이어리 달력에서 날짜를 맞추기 위한 안정적인 키(YYYY-MM-DD).
+function todayKey() {
+  const d = new Date()
+  const p = (n) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`
 }
 
 // 현재 기분 id별 귀여운 이모지
@@ -81,22 +91,83 @@ export default function Prescription() {
   }, [fromState])
 
   // 2) "약 짓는 중" 로딩 상태. 처음엔 true → 2초 뒤 false(처방전 공개).
-  const [loading, setLoading] = useState(true)
+  //    프로필에서 "다시 보기"로 들어온 경우(skipLoading)엔 로딩을 건너뜁니다.
+  const skipLoading = pick?.skipLoading === true
+  const [loading, setLoading] = useState(!skipLoading)
+
+  // 저장/공유 후 사용자에게 보여 줄 짧은 안내 메시지
+  const [toast, setToast] = useState('')
+  // 토스트에 "프로필 보기" 버튼을 함께 보여 줄지
+  const [toastLink, setToastLink] = useState(false)
 
   useEffect(() => {
+    if (skipLoading) {
+      setLoading(false)
+      return
+    }
     if (!currentMoodId || !desiredMoodId || !movieId) {
       setLoading(false)
       return
     }
     const timer = setTimeout(() => setLoading(false), 2000)
     return () => clearTimeout(timer)
-  }, [currentMoodId, desiredMoodId, movieId])
+  }, [currentMoodId, desiredMoodId, movieId, skipLoading])
 
   // 3) 화면에 쓸 데이터 조립
   const currentMood = MOODS.find((m) => m.id === currentMoodId)
   const desiredMood = DESIRES.find((d) => d.id === desiredMoodId)
-  const movie = MOVIES.find((m) => m.id === movieId)
+  const movie = findMovie(movieId)
   const prescription = buildPrescriptionCard(currentMoodId, desiredMoodId, movie)
+
+  // 안내 메시지를 잠깐 띄웁니다.
+  // withLink가 true면 "프로필 보기" 버튼을 함께 보여 주고, 더 오래 유지합니다.
+  function showToast(message, withLink = false) {
+    setToast(message)
+    setToastLink(withLink)
+    setTimeout(() => setToast(''), withLink ? 5000 : 2400)
+  }
+
+  // "처방전 저장": 현재 처방전을 내 프로필(localStorage)에 저장합니다.
+  function handleSave() {
+    const result = savePrescription({
+      date: todayString(),
+      dateKey: todayKey(), // 다이어리 달력 매칭용 (YYYY-MM-DD)
+      currentMood: currentMoodId,
+      desiredMood: desiredMoodId,
+      movieId: movie.id,
+      movieTitle: movie.title,
+      poster: movie.poster || '',
+    })
+    if (result.alreadyExists) {
+      showToast('이미 저장한 처방전이에요 💾', true)
+    } else {
+      showToast('처방전을 저장했어요! 💊', true)
+    }
+  }
+
+  // "처방전 공유": 공유 API가 있으면 공유창을, 없으면 링크를 복사합니다.
+  // 어느 쪽이든 "추천을 나눈 행동"으로 기록해 공감 온도를 올립니다.
+  async function handleShare() {
+    const shareText = `FEELM이 추천한 오늘의 영화 처방: ${movie.title} (${movie.year})\n${movie.oneLiner}`
+    const shareData = { title: 'FEELM 오늘의 영화 처방', text: shareText }
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData)
+        recordPrescriptionShare()
+        showToast('추천을 공유했어요! 공감 온도가 올랐어요 🔥')
+        return
+      }
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(shareText)
+        recordPrescriptionShare()
+        showToast('추천 내용을 복사했어요! 공감 온도가 올랐어요 🔥')
+        return
+      }
+      showToast('이 브라우저에서는 공유를 지원하지 않아요')
+    } catch {
+      // 사용자가 공유창을 닫으면(취소) 온도를 올리지 않고 조용히 넘어갑니다.
+    }
+  }
 
   // 정보가 부족하면(직접 주소로 들어온 경우) 안내만 보여 줍니다.
   if (!currentMood || !desiredMood || !movie) {
@@ -233,15 +304,41 @@ export default function Prescription() {
         </div>
       </article>
 
+      {/* 저장/공유 버튼 */}
+      <div className="rx-actions">
+        <Button variant="primary" onClick={handleSave}>
+          💾 처방전 저장하기
+        </Button>
+        <Button variant="secondary" onClick={handleShare}>
+          🔗 추천 공유하기
+        </Button>
+      </div>
+
       {/* 하단 동작 버튼 */}
       <div className="rx-actions">
         <Button variant="ghost" onClick={() => navigate('/result')}>
           ← 추천으로 돌아가기
         </Button>
-        <Button variant="primary" onClick={() => navigate('/select')}>
+        <Button variant="ghost" onClick={() => navigate('/select')}>
           다시 처방받기
         </Button>
       </div>
+
+      {/* 저장/공유 안내 토스트 */}
+      {toast && (
+        <div className="rx-toast" role="status" aria-live="polite">
+          <span>{toast}</span>
+          {toastLink && (
+            <button
+              type="button"
+              className="rx-toast__btn"
+              onClick={() => navigate('/profile')}
+            >
+              프로필 보기 →
+            </button>
+          )}
+        </div>
+      )}
     </div>
   )
 }

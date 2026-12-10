@@ -73,8 +73,14 @@
   background: none;
   border: none;
   color: var(--color-lavender);
-  cursor: default;
+  cursor: pointer;
   padding: 0;
+  transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.navbar__profile:hover {
+  color: var(--color-lavender-soft);
+  transform: scale(1.08);
 }
 
 /* 모바일: 슬로건을 숨겨 공간을 확보하고 간격을 줄입니다. */

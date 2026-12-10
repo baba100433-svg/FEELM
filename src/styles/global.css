@@ -6,6 +6,35 @@
    그러면 나중에 색/글꼴을 바꿀 때 이 파일만 고치면 됩니다.
    ===================================================================== */
 
+/* 포인트(디스플레이) 글꼴: 뚝딱감자체 (눈누 무료 폰트)
+   - 파일은 public/fonts/ 에 두어 배포 후에도 함께 올라갑니다.
+   - 로고·제목(h1~h3)·처방전 등 --font-display 를 쓰는 곳에 적용됩니다. */
+@font-face {
+  font-family: 'DdukddakGamja';
+  src: url('/fonts/DdukddakGamja.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Mona12 (눈누 무료 폰트): 일부 포인트 문구에만 사용합니다. */
+@font-face {
+  font-family: 'Mona12';
+  src: url('/fonts/Mona12.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Mona12';
+  src: url('/fonts/Mona12-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+
 :root {
   /* =================================================================
      FEELM 디자인 시스템 (Y2K / 키치 · 밝은 하늘색 톤)
@@ -64,9 +93,10 @@
   --glow-lavender: 0 0 20px rgba(58, 160, 255, 0.35);
 
   /* ----- 글꼴 ----- */
-  /* (구 serif 변수명) → 둥근 키치 폰트(Jua)로 연결 */
-  --font-serif: 'Jua', 'Pretendard Variable', Pretendard, system-ui, sans-serif;
-  --font-display: 'Jua', 'Pretendard Variable', Pretendard, sans-serif;
+  /* 포인트(제목·로고 등 큰 글씨): 뚝딱감자체.
+     본문·세부 정보(작은 글씨): 가독성 좋은 Pretendard. */
+  --font-serif: 'DdukddakGamja', 'Jua', 'Pretendard Variable', Pretendard, system-ui, sans-serif;
+  --font-display: 'DdukddakGamja', 'Jua', 'Pretendard Variable', Pretendard, sans-serif;
   --font-sans: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
 
   /* ----- 간격 (8px 기준) ----- */

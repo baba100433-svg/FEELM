@@ -1,13 +1,30 @@
+import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Navbar from '../components/Navbar.jsx'
 import Logo from '../components/Logo.jsx'
 import Button from '../components/Button.jsx'
 import './Home.css'
 
+// 메인 타이틀에 쓸 문구 (타자기 효과로 한 글자씩 찍힙니다)
+const HERO_TEXT = 'A Film for Every Feeling.'
+
 // FEELM 메인(랜딩) 페이지입니다.
 export default function Home() {
   // useNavigate: 버튼을 눌렀을 때 다른 페이지로 이동시키는 도구입니다.
   const navigate = useNavigate()
+
+  // 타자기 효과: HERO_TEXT를 한 글자씩 늘려 가며 보여 줍니다.
+  const [typed, setTyped] = useState('')
+  useEffect(() => {
+    let i = 0
+    const timer = setInterval(() => {
+      i += 1
+      setTyped(HERO_TEXT.slice(0, i))
+      if (i >= HERO_TEXT.length) clearInterval(timer)
+    }, 140) // 글자당 140ms (느리게)
+    return () => clearInterval(timer)
+  }, [])
+  const typingDone = typed.length >= HERO_TEXT.length
 
   // "나만의 영화 처방받기" 버튼을 누르면 1단계(현재 기분 선택)로 이동합니다.
   function handleStart() {
@@ -75,9 +92,16 @@ export default function Home() {
 
       {/* ── 히어로 영역: 메인 카피 + 소개 + CTA ── */}
       <main className="hero">
-        <p className="hero__eyebrow">감성 영화 큐레이션</p>
 
-        <h1 className="hero__title">A Film for Every Feeling.</h1>
+        <h1 className="hero__title" aria-label={HERO_TEXT}>
+          <span aria-hidden="true">{typed}</span>
+          <span
+            className={`hero__caret ${
+              typingDone ? 'hero__caret--blink' : ''
+            }`}
+            aria-hidden="true"
+          />
+        </h1>
 
         <p className="hero__slogan">오늘의 기분에 영화 한 편을 처방하다.</p>
 

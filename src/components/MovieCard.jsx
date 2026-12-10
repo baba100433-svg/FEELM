@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Film, Star } from 'lucide-react'
+import { Film, Star, Heart } from 'lucide-react'
+import { useFavorite } from '../hooks/useUserStore.js'
 import './MovieCard.css'
 
 // 추천 영화 한 편을 보여 주는 카드입니다.
@@ -18,6 +19,9 @@ export default function MovieCard({ movie, isBest = false, onClick, onPrescribe 
   const [imgFailed, setImgFailed] = useState(false)
   const showImg = movie.poster && !imgFailed
 
+  // 즐겨찾기 상태와 토글 함수 (localStorage 기반)
+  const [isFav, toggleFav] = useFavorite(movie.id)
+
   return (
     <article
       className={`movie-card ${isBest ? 'movie-card--best' : ''}`}
@@ -29,6 +33,25 @@ export default function MovieCard({ movie, isBest = false, onClick, onPrescribe 
           <Star size={14} strokeWidth={2.5} /> 오늘의 BEST PICK
         </span>
       )}
+
+      {/* 즐겨찾기(하트) 버튼 — 카드 클릭(상세보기)으로 번지지 않게 막습니다. */}
+      <button
+        type="button"
+        className={`movie-card__fav ${isFav ? 'movie-card__fav--on' : ''}`}
+        aria-pressed={isFav}
+        aria-label={isFav ? '즐겨찾기 해제' : '즐겨찾기 추가'}
+        title={isFav ? '즐겨찾기 해제' : '즐겨찾기 추가'}
+        onClick={(e) => {
+          e.stopPropagation()
+          toggleFav()
+        }}
+      >
+        <Heart
+          size={18}
+          strokeWidth={2}
+          fill={isFav ? 'currentColor' : 'none'}
+        />
+      </button>
 
       {/* 포스터 영역 */}
       <div className="movie-card__poster">

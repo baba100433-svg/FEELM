@@ -25,6 +25,7 @@
 }
 
 .mood-page__subtitle {
+  font-family: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
   color: var(--color-text-muted);
   margin-bottom: var(--space-6);
   line-height: 1.7;

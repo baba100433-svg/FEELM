@@ -1,0 +1,179 @@
+/* 프로필 아이콘 + 호버 요약 카드 (흰 배경 + 하늘색 포인트) */
+.profile-menu {
+  /* 하늘색 포인트 변수 (이 컴포넌트 전용) */
+  --sky: #3aa0ff;
+  --sky-deep: #2a7fd4;
+  --sky-soft: #e6f4ff;
+  --sky-line: #cfe8ff;
+
+  position: relative;
+  display: inline-flex;
+}
+
+/* 요약 카드: 평소엔 숨겨 두고, 호버/포커스 시 부드럽게 나타납니다. */
+.profile-pop {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 40;
+  width: 244px;
+  padding: var(--space-3);
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1.5px solid var(--sky-line);
+  box-shadow: 0 10px 28px rgba(58, 160, 255, 0.2);
+
+  /* 평소 상태: 숨김 */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+}
+
+/* 아이콘/카드 영역에 마우스를 올리거나 포커스하면 카드가 열립니다. */
+.profile-menu:hover .profile-pop,
+.profile-menu:focus-within .profile-pop {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* 아이콘과 카드 사이 빈틈에서 마우스가 빠져 카드가 닫히지 않도록
+   카드 위에 투명한 다리(hover 영역)를 깔아 둡니다. */
+.profile-pop::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  height: 10px;
+}
+
+/* ── 1구역: 닉네임 ── */
+.profile-pop__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--sky-line);
+}
+
+.profile-pop__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--sky-soft);
+  color: var(--sky);
+}
+
+.profile-pop__name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: #22384a;
+  line-height: 1.2;
+}
+
+/* ── 2구역: 온도 (둥근 칸 + 가로줄) ── */
+.profile-pop__box {
+  margin-top: var(--space-2);
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #f5faff;
+  border: 1px solid var(--sky-line);
+}
+
+.profile-pop__temp-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.profile-pop__temp-label {
+  font-size: 0.78rem;
+  color: #8aa3b5;
+  font-weight: 600;
+}
+
+.profile-pop__temp {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* 가로 온도줄 */
+.profile-pop__bar {
+  position: relative;
+  height: 8px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: #dcecf8;
+  overflow: hidden;
+}
+
+.profile-pop__bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  height: 100%;
+  min-width: 8px;
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+
+/* ── 3구역: 처방전 / 즐겨찾기 수 ── */
+.profile-pop__stats {
+  display: flex;
+  gap: 8px;
+  margin-top: var(--space-2);
+}
+
+.profile-pop__stat {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 8px;
+  border-radius: 12px;
+  background: var(--sky-soft);
+  color: var(--sky-deep);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.profile-pop__stat:hover {
+  background: #d6ebff;
+}
+
+.profile-pop__stat b {
+  color: var(--sky-deep);
+  font-weight: 800;
+}
+
+/* ── 하단 링크 ── */
+.profile-pop__link {
+  display: block;
+  text-align: center;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--sky);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: background-color 0.2s ease;
+}
+
+.profile-pop__link:hover {
+  background: var(--sky-deep);
+}
+
+/* 모바일: 좁은 화면에서 카드가 화면 밖으로 나가지 않도록 폭을 줄입니다. */
+@media (max-width: 480px) {
+  .profile-pop {
+    width: 210px;
+  }
+}

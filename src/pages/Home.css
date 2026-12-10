@@ -133,19 +133,6 @@
   animation: home-fade-in 0.5s ease both;
 }
 
-.hero__eyebrow {
-  display: inline-block;
-  color: #fff;
-  background: var(--gradient-pink);
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 6px 16px;
-  border-radius: 999px;
-  margin-bottom: var(--space-3);
-  box-shadow: 0 4px 10px rgba(255, 158, 196, 0.4);
-}
 
 .hero__title {
   font-size: clamp(2.4rem, 6vw, 4.2rem);
@@ -153,9 +140,38 @@
   color: var(--color-sky-deep);
   /* 흰 외곽선 느낌으로 또렷하게 (키치) */
   text-shadow: 2px 2px 0 #fff, -1px -1px 0 #fff, 0 6px 18px rgba(58, 160, 255, 0.3);
+  /* 타자기 효과로 글자가 늘어나도 높이가 흔들리지 않게 */
+  min-height: 1.3em;
+}
+
+/* 타자기 커서 */
+.hero__caret {
+  display: inline-block;
+  width: 0.08em;
+  height: 1em;
+  margin-left: 0.06em;
+  vertical-align: -0.12em;
+  background: var(--color-sky-deep);
+  border-radius: 2px;
+}
+
+/* 타이핑이 끝나면 커서가 깜빡입니다. */
+.hero__caret--blink {
+  animation: hero-caret-blink 1s step-end infinite;
+}
+
+@keyframes hero-caret-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
 }
 
 .hero__slogan {
+  font-family: 'Mona12', 'Pretendard Variable', Pretendard, sans-serif;
   font-size: clamp(1.1rem, 2.5vw, 1.4rem);
   color: var(--color-text);
   font-weight: 400;
@@ -233,6 +249,7 @@
 }
 
 .step__text {
+  font-family: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
   color: var(--color-text-muted);
   font-size: 0.95rem;
 }

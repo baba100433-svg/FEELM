@@ -1,0 +1,532 @@
+/* =====================================================================
+   마이 프로필 페이지
+   - 공감 온도 / 저장한 처방전 / 즐겨찾기 영화를 한 화면에 모읍니다.
+   - FEELM 공통 디자인 토큰(global.css)만 사용합니다.
+   ===================================================================== */
+
+.profile-page {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+}
+
+.profile {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-3) var(--space-6);
+}
+
+.profile__header {
+  text-align: center;
+  margin-bottom: var(--space-4);
+}
+
+.profile__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--color-text);
+}
+
+/* 닉네임 옆 연필(수정) 버튼 */
+.profile__name-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(58, 160, 255, 0.1);
+  color: var(--color-lavender);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.profile__name-edit-btn:hover {
+  background: var(--color-lavender);
+  color: #fff;
+}
+
+/* 닉네임 편집 폼 */
+.profile__name-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.profile__name-input {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  padding: 0.4rem 0.8rem;
+  border: 2px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-text);
+  background: #fff;
+  text-align: center;
+  min-width: 180px;
+}
+
+.profile__name-input:focus {
+  outline: none;
+  border-color: var(--color-lavender);
+}
+
+.profile__name-save,
+.profile__name-cancel {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.profile__name-save {
+  background: var(--gradient-sky);
+  color: #fff;
+}
+
+.profile__name-cancel {
+  background: #fff;
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.profile__subtitle {
+  color: var(--color-text-muted);
+  margin-top: var(--space-1);
+}
+
+/* 각 섹션 */
+.profile__section {
+  margin-bottom: var(--space-6);
+}
+
+.profile__section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--color-text);
+  margin-bottom: var(--space-3);
+}
+
+/* 섹션 제목 오른쪽 "등록" 버튼 */
+.profile__add-btn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0.4rem 0.9rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--gradient-sky);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.2s ease, transform 0.15s ease;
+}
+
+.profile__add-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.profile__heart {
+  color: #ff5b8a;
+}
+
+/* 섹션 안내 문구 (예: 클릭 힌트) */
+.profile__hint {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-2);
+}
+
+/* ───────── 삭제 확인 팝업 ───────── */
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3);
+  background: rgba(20, 28, 45, 0.55);
+  backdrop-filter: blur(3px);
+  animation: confirm-fade 0.18s ease both;
+}
+
+@keyframes confirm-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.confirm {
+  width: 100%;
+  max-width: 320px;
+  text-align: center;
+  padding: var(--space-4);
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: var(--shadow-soft);
+  animation: confirm-pop 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes confirm-pop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.confirm__icon {
+  font-size: 2.4rem;
+}
+
+.confirm__title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--color-text);
+  margin-top: var(--space-1);
+}
+
+.confirm__text {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 8px 0 var(--space-3);
+}
+
+.confirm__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.confirm__btn {
+  flex: 1;
+  padding: 0.7rem;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+}
+
+.confirm__btn--ghost {
+  background: #fff;
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.confirm__btn--ghost:hover {
+  border-color: var(--color-lavender);
+  color: var(--color-lavender);
+}
+
+.confirm__btn--danger {
+  background: #ff5b6e;
+  color: #fff;
+}
+
+.confirm__btn--danger:hover {
+  background: #e8475a;
+}
+
+/* 개수 배지 */
+.profile__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--gradient-sky);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* 빈 상태 안내 */
+.profile__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  background: var(--glass-bg);
+  border: 1px dashed var(--color-border);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.profile__empty-hint {
+  font-size: 0.9rem;
+}
+
+/* ───────── 공감 온도 카드 ───────── */
+.temp-card {
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  background: #ffffff;
+  border: 2px solid #fff;
+  box-shadow: var(--shadow-soft);
+}
+
+.temp-card__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.temp-card__value {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  line-height: 1;
+}
+
+.temp-card__face {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* 온도 막대 */
+.temp-card__bar {
+  position: relative;
+  height: 14px;
+  margin: var(--space-3) 0 var(--space-2);
+  border-radius: 999px;
+  background: rgba(58, 160, 255, 0.12);
+  overflow: hidden;
+}
+
+.temp-card__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+
+.temp-card__desc {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* ───────── 저장한 처방전 목록 ───────── */
+.rx-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.rx-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2);
+  border-radius: var(--radius);
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-soft);
+  cursor: pointer; /* 더블클릭하면 처방전 다시 보기 */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rx-item:hover {
+  border-color: var(--color-lavender);
+}
+
+.rx-item__poster {
+  flex-shrink: 0;
+  width: 56px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  overflow: hidden;
+  background: linear-gradient(150deg, #d6f0ff, #fff3bf);
+  color: var(--color-sky-deep);
+}
+
+.rx-item__poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.rx-item__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.rx-item__date {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.rx-item__title {
+  font-family: 'Mona12', var(--font-sans); /* 영화 제목은 Mona12 Bold */
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--color-text);
+}
+
+.rx-item__mood {
+  font-size: 0.85rem;
+  color: var(--color-lavender);
+}
+
+.rx-item__remove {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.rx-item__remove:hover {
+  background: var(--color-pink-soft);
+  color: var(--color-pink-deep);
+}
+
+/* ───────── 즐겨찾기 영화 그리드 ───────── */
+.fav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--space-3);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.fav-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-soft);
+}
+
+.fav-card__poster {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background: var(--color-purple-deep);
+  overflow: hidden;
+}
+
+.fav-card__poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.fav-card__fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  width: 100%;
+  height: 100%;
+  padding: var(--space-2);
+  color: var(--color-sky-deep);
+  background: linear-gradient(150deg, #d6f0ff, #fff3bf);
+  font-family: 'Mona12', var(--font-sans); /* 영화 제목은 Mona12 Bold */
+  font-weight: 700;
+  text-align: center;
+}
+
+.fav-card__body {
+  padding: var(--space-2);
+}
+
+.fav-card__title {
+  font-family: 'Mona12', var(--font-sans); /* 영화 제목은 Mona12 Bold */
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--color-text);
+  line-height: 1.25;
+}
+
+.fav-card__meta {
+  font-size: 0.78rem;
+  color: var(--color-lavender);
+  margin-top: 2px;
+}
+
+.fav-card__remove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--color-text);
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.fav-card__remove:hover {
+  background: var(--color-pink-soft);
+  color: var(--color-pink-deep);
+}
+
+@media (max-width: 520px) {
+  .temp-card__value {
+    font-size: 2.1rem;
+  }
+  .fav-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
+}

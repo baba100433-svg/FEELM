@@ -317,7 +317,8 @@
   display: block;
 }
 .rx-polaroid__cap {
-  font-family: var(--font-display);
+  font-family: 'Mona12', var(--font-sans); /* 영화 제목은 Mona12 Bold */
+  font-weight: 700;
   font-size: 0.9rem;
   color: #3a5a74;
   text-align: center;
@@ -331,8 +332,9 @@
   padding-top: var(--space-1);
 }
 .rx-rx__title {
-  font-family: var(--font-display);
-  font-size: 1.4rem;
+  font-family: 'Mona12', var(--font-sans); /* 영화 제목은 Mona12 Bold */
+  font-weight: 700;
+  font-size: 1.2rem;
   color: var(--color-text);
 }
 .rx-rx__meta {
@@ -406,6 +408,58 @@
   gap: var(--space-2);
   flex-wrap: wrap;
   justify-content: center;
+  margin-top: var(--space-3);
+}
+
+/* 저장/공유 안내 토스트 (화면 아래 가운데에 잠깐 떠오름) */
+.rx-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  z-index: 60;
+  max-width: 90vw;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.8rem 0.7rem 1.4rem;
+  border-radius: 999px;
+  background: rgba(40, 30, 70, 0.92);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  animation: rx-toast-in 0.25s ease both;
+}
+
+/* 토스트 안 "프로필 보기" 버튼 */
+.rx-toast__btn {
+  flex-shrink: 0;
+  padding: 0.4rem 0.9rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--gradient-sky);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.rx-toast__btn:hover {
+  filter: brightness(1.08);
+}
+
+@keyframes rx-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
 }
 
 /* ───────── 반응형 ───────── */

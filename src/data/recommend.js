@@ -11,6 +11,19 @@
 // =====================================================================
 
 import { MOVIES } from './movies.js'
+import { getUserMovies } from '../services/userStore.js'
+
+// 기본 영화(MOVIES)와 사용자가 등록한 영화(userMovies)를 합친 전체 후보.
+// 추천은 이 목록을 대상으로 계산합니다.
+export function allMovies() {
+  return [...MOVIES, ...getUserMovies()]
+}
+
+// id로 영화 한 편을 찾습니다. 기본 영화와 사용자 등록 영화를 모두 뒤집니다.
+// (id가 숫자든 문자열이든 == 로 느슨하게 비교해 안전하게 찾습니다.)
+export function findMovie(id) {
+  return allMovies().find((m) => String(m.id) === String(id)) || null
+}
 
 // ----- 점수 규칙 (숫자가 클수록 더 중요) -----
 const SCORE_MOOD_MATCH = 2 // 현재 기분이 영화의 추천 대상 기분과 일치
@@ -63,12 +76,13 @@ export function recommendMovies(
   excludeIds = []
 ) {
   // 1) 각 영화에 점수를 매깁니다. (제외 목록은 미리 걸러 냄)
-  const scored = MOVIES.filter((m) => !excludeIds.includes(m.id)).map(
-    (movie) => ({
+  //    기본 영화 + 사용자가 등록한 영화를 함께 후보로 봅니다.
+  const scored = allMovies()
+    .filter((m) => !excludeIds.includes(m.id))
+    .map((movie) => ({
       movie,
       score: scoreMovie(movie, currentMood, desiredMood),
-    })
-  )
+    }))
 
   // 2) 먼저 무작위로 한 번 섞습니다.
   //    → 점수가 같은 영화끼리는 순서가 매번 달라져,

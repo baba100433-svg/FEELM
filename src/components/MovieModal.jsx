@@ -1,4 +1,5 @@
-import { X, Film } from 'lucide-react'
+import { X, Film, Heart } from 'lucide-react'
+import { useFavorite } from '../hooks/useUserStore.js'
 import './MovieModal.css'
 
 // 영화 상세 정보를 보여 주는 모달(팝업) 창입니다.
@@ -9,6 +10,14 @@ import './MovieModal.css'
 // (줄거리·장르·분위기 태그 등)만 "실제로 있는 정보"로 보여 줍니다.
 export default function MovieModal({ movie, onClose }) {
   if (!movie) return null // 선택된 영화가 없으면 아무것도 그리지 않음
+  // movie가 확실히 있을 때만 내부 컴포넌트를 그립니다.
+  // (훅은 조건부로 호출할 수 없어서, 즐겨찾기 훅을 쓰는 부분을 분리했습니다.)
+  return <MovieModalContent movie={movie} onClose={onClose} />
+}
+
+function MovieModalContent({ movie, onClose }) {
+  // 즐겨찾기 상태와 토글 (localStorage 기반)
+  const [isFav, toggleFav] = useFavorite(movie.id)
 
   return (
     // 반투명 검은 배경(오버레이). 이 바깥을 누르면 닫힙니다.
@@ -43,7 +52,24 @@ export default function MovieModal({ movie, onClose }) {
         </div>
 
         <div className="modal__body">
-          <h2 className="modal__title">{movie.title}</h2>
+          <div className="modal__title-row">
+            <h2 className="modal__title">{movie.title}</h2>
+            {/* 즐겨찾기(하트) 버튼 */}
+            <button
+              type="button"
+              className={`modal__fav ${isFav ? 'modal__fav--on' : ''}`}
+              aria-pressed={isFav}
+              aria-label={isFav ? '즐겨찾기 해제' : '즐겨찾기 추가'}
+              onClick={toggleFav}
+            >
+              <Heart
+                size={18}
+                strokeWidth={2}
+                fill={isFav ? 'currentColor' : 'none'}
+              />
+              {isFav ? '즐겨찾기됨' : '즐겨찾기'}
+            </button>
+          </div>
           <p className="modal__meta">
             {movie.year} · {movie.genre}
           </p>

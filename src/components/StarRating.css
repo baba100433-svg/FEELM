@@ -1,0 +1,31 @@
+/* 반 별 표시용 별점 (읽기 전용) */
+.stars {
+  display: inline-flex;
+  gap: 2px;
+  line-height: 0;
+}
+
+.stars__unit {
+  position: relative;
+  display: inline-block;
+}
+
+/* 빈 별 (바탕) */
+.stars__off {
+  color: #f0a500;
+  opacity: 0.4;
+  display: block;
+}
+
+/* 채운 별: 왼쪽부터 width만큼만 보이도록 자릅니다. */
+.stars__fill {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: block;
+}
+
+.stars__on {
+  color: #ffb300;
+  display: block;
+}

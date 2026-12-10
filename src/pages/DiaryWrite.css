@@ -1,0 +1,193 @@
+/* =====================================================================
+   감상 기록 쓰기 페이지 (별점 + 느낀 점)
+   - 흰 배경 + 하늘색 포인트
+   ===================================================================== */
+
+.dw-page {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+}
+
+.dw {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-3) var(--space-6);
+}
+
+.dw__header {
+  text-align: center;
+  margin-bottom: var(--space-3);
+}
+
+.dw__title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--color-text);
+}
+
+.dw__date {
+  color: var(--color-text-muted);
+  margin-top: 4px;
+  font-size: 0.9rem;
+}
+
+/* 영화 정보 */
+.dw__movie {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.dw__poster {
+  width: 120px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #eaf4ff;
+  color: var(--color-sky-deep);
+  box-shadow: var(--shadow-soft);
+}
+
+.dw__poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.dw__movie-title {
+  font-family: 'Mona12', var(--font-sans); /* 영화 제목은 Mona12 Bold */
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--color-text);
+  text-align: center;
+}
+
+/* 입력 필드 */
+.dw__field {
+  margin-bottom: var(--space-4);
+}
+
+.dw__label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: var(--space-2);
+}
+
+/* 현재 점수 숫자 */
+.dw__rating-num {
+  margin-left: 10px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #f0a500;
+}
+
+/* 별점 (0.5 단위 입력) */
+.dw__stars {
+  display: flex;
+  gap: 6px;
+}
+
+/* 별 하나: 빈 별 + 채운 별(겹침) + 좌/우 절반 클릭 영역 */
+.dw__star {
+  position: relative;
+  display: inline-block;
+  width: 38px;
+  height: 38px;
+  line-height: 0;
+}
+
+.dw__star-off {
+  color: #f0a500;
+  opacity: 0.4;
+  display: block;
+}
+
+/* 채운 별: 왼쪽부터 width만큼만 보이도록 자릅니다. */
+.dw__star-fill {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: block;
+  pointer-events: none; /* 클릭은 아래 절반 버튼이 받도록 */
+}
+
+.dw__star-on {
+  color: #ffb300;
+  display: block;
+}
+
+/* 좌/우 절반 클릭·호버 영역 (투명) */
+.dw__half {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.dw__half--left {
+  left: 0;
+}
+
+.dw__half--right {
+  right: 0;
+}
+
+/* 느낀 점 */
+.dw__note {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: 14px;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--color-text);
+  background: #fff;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.dw__note:focus {
+  outline: none;
+  border-color: var(--color-lavender);
+  box-shadow: 0 0 0 3px rgba(58, 160, 255, 0.15);
+}
+
+.dw__count {
+  text-align: right;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.dw__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+/* 정보 없이 들어온 경우 안내 */
+.dw__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: 10vh;
+  padding: var(--space-4);
+  border-radius: 18px;
+  background: var(--glass-bg);
+  border: 1px dashed var(--color-border);
+  color: var(--color-text-muted);
+  text-align: center;
+}

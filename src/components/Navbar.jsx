@@ -1,15 +1,14 @@
 import { Link } from 'react-router-dom'
-import { UserCircle } from 'lucide-react'
 import Logo from './Logo.jsx'
+import ProfileMenu from './ProfileMenu.jsx'
 import './Navbar.css'
 
 // 상단 네비게이션 바입니다.
 // - 왼쪽: FEELM 로고 + 슬로건
-// - 오른쪽: Home / About / My Picks 메뉴 + 프로필 아이콘
+// - 오른쪽: Home / Diary / About 메뉴 + 프로필 아이콘
 //
-// About, My Picks, 프로필은 아직 페이지가 없습니다.
-// "있는 척" 하지 않도록, 지금은 눌러도 이동하지 않는 자리표시(버튼)로 둡니다.
-// 나중에 페이지가 생기면 <Link to="...">로 바꾸면 됩니다.
+// About는 아직 페이지가 없어 자리표시(disabled)로 둡니다.
+// 마이페이지(/profile)는 프로필 아이콘으로 들어갑니다.
 export default function Navbar() {
   return (
     <header className="navbar">
@@ -24,23 +23,22 @@ export default function Navbar() {
 
         {/* 오른쪽: 메뉴 */}
         <nav className="navbar__menu" aria-label="주요 메뉴">
-          {/* Home만 실제로 동작합니다. */}
           <Link to="/" className="navbar__link">
             Home
           </Link>
 
-          {/* 아직 준비 중인 메뉴 (추후 <Link to="/about"> 등으로 연결) */}
+          {/* Diary: 날짜별로 처방받은 영화 + 감상 기록 */}
+          <Link to="/diary" className="navbar__link">
+            Diary
+          </Link>
+
+          {/* About는 아직 준비 중 (추후 <Link to="/about"> 등으로 연결) */}
           <button className="navbar__link navbar__link--soon" type="button" disabled>
             About
           </button>
-          <button className="navbar__link navbar__link--soon" type="button" disabled>
-            My Picks
-          </button>
 
-          {/* 프로필 아이콘 (추후 로그인/마이페이지로 연결) */}
-          <button className="navbar__profile" type="button" aria-label="프로필" disabled>
-            <UserCircle size={26} strokeWidth={1.5} />
-          </button>
+          {/* 프로필 아이콘(호버 시 요약 카드) → 마이페이지 */}
+          <ProfileMenu />
         </nav>
       </div>
     </header>

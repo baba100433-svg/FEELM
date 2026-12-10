@@ -3,7 +3,8 @@ import './MoodCard.css'
 
 // 감정 id → 귀여운 이모지 표.
 // moods.js / desires.js의 id와 키가 같아야 합니다.
-const EMOJI = {
+// 다른 화면(추천 등록 등)에서도 같은 이모지를 쓰도록 export 합니다.
+export const EMOJI = {
   // 현재 기분 (moods.js)
   happy: '😊',
   tired: '😮‍💨',

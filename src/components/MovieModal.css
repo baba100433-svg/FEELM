@@ -77,9 +77,48 @@
   padding: var(--space-4);
 }
 
-.modal__title {
-  font-size: 1.6rem;
+/* 제목 + 즐겨찾기 버튼을 한 줄에 */
+.modal__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
   margin-bottom: 4px;
+}
+
+.modal__title {
+  font-family: 'Mona12', var(--font-sans); /* 영화 제목은 Mona12 Bold */
+  font-weight: 700;
+  font-size: 1.35rem;
+}
+
+/* 모달 안 즐겨찾기 버튼 (알약 모양) */
+.modal__fav {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background-color: #fff;
+  color: var(--color-pink-deep);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.modal__fav:hover {
+  border-color: #ff9ec4;
+}
+
+.modal__fav--on {
+  color: #ff5b8a;
+  background-color: #fff0f5;
+  border-color: #ffc4d8;
 }
 
 .modal__meta {

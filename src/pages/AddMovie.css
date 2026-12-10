@@ -1,0 +1,500 @@
+/* =====================================================================
+   추천 영화 등록 페이지 (흰 배경 + 하늘색 포인트)
+   - form: 입력 화면
+   - loading: "등록 중" 로딩
+   - done: "온도가 올랐어요" 축하 화면
+   ===================================================================== */
+
+.add-page {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+}
+
+.add {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-3) var(--space-6);
+}
+
+.add__header {
+  text-align: center;
+  margin-bottom: var(--space-4);
+}
+
+.add__title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--color-text);
+}
+
+.add__subtitle {
+  color: var(--color-text-muted);
+  margin-top: var(--space-1);
+  line-height: 1.6;
+}
+
+/* ───────── 입력 폼 ───────── */
+.add__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: #fff;
+  border: 1.5px solid var(--color-border);
+  border-radius: 24px;
+  box-shadow: var(--shadow-soft);
+}
+
+.add__row {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.add__row .add__field {
+  flex: 1;
+}
+
+.add__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.add__label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.add__req {
+  color: var(--color-pink-deep);
+}
+
+.add__input,
+.add__textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: 12px;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--color-text);
+  background: #fff;
+}
+
+.add__input:focus,
+.add__textarea:focus {
+  outline: none;
+  border-color: var(--color-lavender);
+  box-shadow: 0 0 0 3px rgba(58, 160, 255, 0.15);
+}
+
+.add__textarea {
+  resize: vertical;
+}
+
+/* ───────── 영화 검색 ───────── */
+.add__search {
+  position: relative;
+}
+
+.add__search-icon {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  color: var(--color-lavender);
+  pointer-events: none;
+}
+
+.add__search-input {
+  padding-left: 40px;
+}
+
+/* 후보 드롭다운 */
+.add__results {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  max-height: 320px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1.5px solid var(--color-border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-soft);
+}
+
+.add__result {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.add__result:hover {
+  background: rgba(58, 160, 255, 0.1);
+}
+
+.add__result--info {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  cursor: default;
+  padding: 10px 8px;
+}
+
+.add__result-poster {
+  flex-shrink: 0;
+  width: 36px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  overflow: hidden;
+  background: linear-gradient(150deg, #d6f0ff, #fff3bf);
+  color: var(--color-sky-deep);
+}
+
+.add__result-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.add__result-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.add__result-text b {
+  color: var(--color-text);
+  font-size: 0.95rem;
+}
+
+.add__result-text small {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+/* 포스터 오른쪽 "등록됨" 배지 */
+.add__result-badge {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(58, 160, 255, 0.14);
+  color: var(--color-lavender-soft);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* 이미 등록된 후보는 살짝 흐리게 */
+.add__result--done {
+  opacity: 0.6;
+}
+.add__result--done:hover {
+  background: rgba(255, 90, 90, 0.08);
+}
+
+/* ───────── 고른 영화 미리보기 ───────── */
+.add__picked {
+  position: relative;
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: 1.5px solid var(--color-lavender);
+  border-radius: 14px;
+  background: #f5fbff;
+}
+
+.add__picked-poster {
+  flex-shrink: 0;
+  width: 120px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(150deg, #d6f0ff, #fff3bf);
+  color: var(--color-sky-deep);
+}
+
+.add__picked-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.add__picked-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.add__picked-title {
+  font-family: 'Mona12', var(--font-sans); /* 영화 제목은 Mona12 Bold */
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--color-text);
+}
+
+.add__picked-meta {
+  font-size: 0.85rem;
+  color: var(--color-lavender);
+  margin: 2px 0 6px;
+}
+
+.add__picked-summary {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.add__picked-clear {
+  flex-shrink: 0;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(58, 160, 255, 0.12);
+  color: var(--color-lavender-soft);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.add__picked-clear:hover {
+  background: rgba(58, 160, 255, 0.25);
+}
+
+/* 태그 버튼 묶음 */
+.add__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.add__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.45rem 0.9rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+/* 태그 왼쪽 작은 감정 아이콘(이모지) */
+.add__tag-icon {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.add__tag:hover {
+  border-color: var(--color-lavender);
+}
+
+.add__tag--on {
+  background: var(--gradient-sky);
+  border-color: transparent;
+  color: #fff;
+  font-weight: 700;
+}
+
+.add__error {
+  color: #e05167;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.add__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+/* ───────── 로딩 화면 ───────── */
+.add-loading {
+  max-width: 440px;
+  margin: 10vh auto 0;
+  text-align: center;
+  padding: var(--space-4);
+}
+
+.add-loading__film {
+  font-size: 3.5rem;
+  animation: add-bounce 1s ease-in-out infinite;
+}
+
+@keyframes add-bounce {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(6deg);
+  }
+}
+
+.add-loading__text {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--color-text);
+  margin-top: var(--space-3);
+}
+
+.add-loading__sub {
+  color: var(--color-text-muted);
+  margin-top: var(--space-1);
+}
+
+/* ───────── 완료/축하 화면 ───────── */
+.add-done {
+  max-width: 460px;
+  margin: 8vh auto 0;
+  text-align: center;
+  padding: var(--space-4);
+  background: #fff;
+  border: 1.5px solid var(--color-border);
+  border-radius: 24px;
+  box-shadow: var(--shadow-soft);
+  animation: add-pop-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes add-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.add-done__badge {
+  font-size: 3.5rem;
+  animation: add-pop 0.5s ease 0.1s both;
+}
+
+@keyframes add-pop {
+  0% {
+    transform: scale(0.4);
+  }
+  60% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.add-done__title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--color-text);
+  margin-top: var(--space-2);
+}
+
+.add-done__movie {
+  color: var(--color-text);
+  font-weight: 600;
+  margin-top: var(--space-1);
+}
+
+.add-done__hint {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  margin-top: 6px;
+}
+
+.add-done__actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-top: var(--space-4);
+}
+
+/* ───────── 이미 등록된 영화 안내 팝업 ───────── */
+.add-popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3);
+  background: rgba(20, 30, 45, 0.5);
+  backdrop-filter: blur(3px);
+  animation: add-overlay-in 0.18s ease both;
+}
+
+@keyframes add-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.add-popup {
+  width: 100%;
+  max-width: 320px;
+  text-align: center;
+  padding: var(--space-4);
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: var(--shadow-soft);
+  animation: add-pop-in 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.add-popup__icon {
+  font-size: 2.6rem;
+}
+
+.add-popup__title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--color-text);
+  margin-top: var(--space-2);
+}
+
+.add-popup__text {
+  color: var(--color-text-muted);
+  margin: 6px 0 var(--space-3);
+}
+
+@media (max-width: 520px) {
+  .add__row {
+    flex-direction: column;
+  }
+}
