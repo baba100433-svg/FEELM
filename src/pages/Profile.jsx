@@ -90,6 +90,11 @@ export default function Profile() {
     })
   }
 
+  // "저장한 처방전"에는 실제 처방전만 보여 줍니다.
+  // 검색 후 다이어리에만 기록한 항목(source==='diary')은 처방이 아니므로 제외합니다.
+  // (그 기록은 '나의 무비 다이어리'에서 볼 수 있습니다.)
+  const prescriptions = savedPrescriptions.filter((rx) => rx.source !== 'diary')
+
   // 즐겨찾기 id → 실제 영화 데이터로 변환 (없는 id는 걸러냄)
   const favoriteMovies = favoriteIds.map((id) => findMovie(id)).filter(Boolean)
 
@@ -275,10 +280,10 @@ export default function Profile() {
         >
           <h2 className="profile__section-title">
             💊 저장한 처방전
-            <span className="profile__count">{savedPrescriptions.length}</span>
+            <span className="profile__count">{prescriptions.length}</span>
           </h2>
 
-          {savedPrescriptions.length === 0 ? (
+          {prescriptions.length === 0 ? (
             <div className="profile__empty">
               <p>아직 저장한 처방전이 없어요.</p>
               <Button variant="primary" onClick={() => navigate('/select')}>
@@ -291,7 +296,7 @@ export default function Profile() {
                 처방전을 클릭하면 다시 볼 수 있어요.
               </p>
               <ul className="rx-list">
-                {savedPrescriptions.map((rx) => (
+                {prescriptions.map((rx) => (
                 <li
                   key={rx.id}
                   className="rx-item"

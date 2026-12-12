@@ -165,13 +165,17 @@ export function savePrescription(rx) {
   const entry = {
     id: `${Date.now()}-${rx.movieId}`,
     createdAt: new Date().toISOString(),
-    ...rx,
+    ...rx, // source가 있으면 함께 저장됨 ('diary' = 검색 후 다이어리 기록용)
   }
   let next = {
     ...user,
     savedPrescriptions: [entry, ...user.savedPrescriptions],
   }
-  next = withTempAction(next, 'save_prescription') // 저장은 온도를 올립니다.
+  // 실제 "처방전 저장"만 공감 온도를 올립니다.
+  // 검색해서 다이어리에만 기록하는 경우(source==='diary')는 처방이 아니므로 제외합니다.
+  if (rx.source !== 'diary') {
+    next = withTempAction(next, 'save_prescription')
+  }
   writeUser(next)
   return { saved: true, alreadyExists: false, entry }
 }

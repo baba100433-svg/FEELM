@@ -24,7 +24,10 @@ function tempFace(temp) {
 export default function ProfileMenu() {
   const nickname = useNickname()
   const temperature = useTemperature()
-  const savedCount = useSavedPrescriptions().length
+  // 처방전 수에는 실제 처방전만 셉니다. (검색 후 다이어리 기록용 항목 제외)
+  const savedCount = useSavedPrescriptions().filter(
+    (rx) => rx.source !== 'diary'
+  ).length
   const favCount = useFavoriteIds().length
   const face = tempFace(temperature)
 

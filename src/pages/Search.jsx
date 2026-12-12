@@ -502,6 +502,7 @@ function MovieDetail({ movie, onClose }) {
       movieId: favId, // tmdb- 접두사 id (다른 영화와 겹치지 않음)
       movieTitle: title,
       poster: poster || '',
+      source: 'diary', // 처방이 아니라 "다이어리 기록용"임을 표시
     })
     navigate('/diary/write', {
       state: {

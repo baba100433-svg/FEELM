@@ -131,8 +131,8 @@ export default function Diary() {
         <header className="diary__header">
           <h1 className="diary__title">📔 나의 무비 다이어리</h1>
           <p className="diary__subtitle">
-            처방받아 저장한 영화를 날짜별로 모아 봐요. 포스터를 눌러 감상을
-            기록할 수 있어요.
+            처방받거나 검색해서 담은 영화를 날짜별로 모아 봐요. 포스터를 눌러
+            감상을 기록할 수 있어요.
           </p>
         </header>
 
@@ -227,13 +227,13 @@ export default function Diary() {
           </div>
         </section>
 
-        {/* 내가 처방받은 영화 (날짜별 묶음) */}
-        <section className="pres" aria-label="내가 처방받은 영화" ref={listRef}>
-          <h2 className="pres__title">🎬 내가 처방받은 영화</h2>
+        {/* 내가 기록한 영화 (날짜별 묶음) */}
+        <section className="pres" aria-label="내가 기록한 영화" ref={listRef}>
+          <h2 className="pres__title">🎬 내가 기록한 영화</h2>
 
           {groups.length === 0 ? (
             <div className="diary__empty">
-              <p>아직 처방받아 저장한 영화가 없어요.</p>
+              <p>아직 기록한 영화가 없어요.</p>
               <button
                 type="button"
                 className="pres__empty-btn"
