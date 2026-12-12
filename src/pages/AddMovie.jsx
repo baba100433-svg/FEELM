@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
 import { Search, Film, X as XIcon } from 'lucide-react'
 import Navbar from '../components/Navbar.jsx'
 import Button from '../components/Button.jsx'
@@ -14,6 +14,7 @@ import './AddMovie.css'
 // 흐름: 입력 폼 → (등록) → "등록 중" 로딩 → "온도가 올랐어요" 축하 화면
 export default function AddMovie() {
   const navigate = useNavigate()
+  const location = useLocation()
 
   // 화면 단계: 'form'(입력) → 'loading'(등록 처리) → 'done'(완료)
   const [phase, setPhase] = useState('form')
@@ -21,11 +22,16 @@ export default function AddMovie() {
   const [savedMovie, setSavedMovie] = useState(null)
 
   // 검색 관련 상태
-  const [query, setQuery] = useState('') // 검색창에 친 글자
+  // 검색 페이지에서 "직접 등록하기"로 넘어왔다면 그때 친 검색어로 시작합니다.
+  const [query, setQuery] = useState(location.state?.query ?? '') // 검색창에 친 글자
   const [results, setResults] = useState([]) // 검색 후보 목록
   const [searching, setSearching] = useState(false)
   const [picked, setPicked] = useState(null) // 사용자가 고른 영화(자동 입력 정보)
   const [dupPopup, setDupPopup] = useState(false) // 이미 등록된 영화 안내 팝업
+
+  // 직접 입력(수동) 모드: TMDB 검색에 없는 영화(예: 듄)를 손으로 적을 때 씁니다.
+  const [manualMode, setManualMode] = useState(false)
+  const [manual, setManual] = useState({ title: '', year: '', genre: '' })
 
   // 감정 선택
   const [moods, setMoods] = useState([]) // 현재 기분 id 목록
@@ -38,9 +44,9 @@ export default function AddMovie() {
   // 검색창 입력이 멈추면(디바운스 350ms) TMDB에 검색합니다.
   // 이미 영화를 고른 상태면 검색하지 않습니다.
   useEffect(() => {
-    if (picked) return
+    if (picked || manualMode) return
     const q = query.trim()
-    if (q.length < 2) {
+    if (q.length < 1) {
       setResults([])
       setSearching(false)
       return
@@ -57,7 +63,7 @@ export default function AddMovie() {
     }, 350)
 
     return () => clearTimeout(timer)
-  }, [query, picked])
+  }, [query, picked, manualMode])
 
   // 후보가 이미 등록된 영화인지 확인하는 도우미
   function isRegistered(movie) {
@@ -85,6 +91,35 @@ export default function AddMovie() {
   function clearPick() {
     setPicked(null)
     setQuery('')
+    setManualMode(false)
+    setManual({ title: '', year: '', genre: '' })
+  }
+
+  // 직접 입력 모드로 전환합니다. 검색창에 친 글자가 있으면 제목 칸에 옮겨 줍니다.
+  function openManual() {
+    setManualMode(true)
+    setResults([])
+    setManual((m) => ({ ...m, title: m.title || query.trim() }))
+  }
+
+  // 직접 입력한 내용을 "고른 영화"로 확정합니다. (포스터/줄거리는 없음)
+  function confirmManual() {
+    const title = manual.title.trim()
+    if (!title) {
+      setError('영화 제목을 입력해 주세요.')
+      return
+    }
+    setPicked({
+      tmdbId: null, // 수동 입력이라 TMDB id가 없습니다.
+      title,
+      year: manual.year.trim(),
+      genre: manual.genre.trim(),
+      poster: '',
+      summary: '',
+      isManual: true,
+    })
+    setManualMode(false)
+    setError('')
   }
 
   // 태그(기분/감정) 선택 토글
@@ -235,6 +270,62 @@ export default function AddMovie() {
                   <XIcon size={18} />
                 </button>
               </div>
+            ) : manualMode ? (
+              // 직접 입력 모드: 검색에 안 나오는 영화를 손으로 적습니다.
+              <div className="add__manual">
+                <input
+                  className="add__input"
+                  type="text"
+                  value={manual.title}
+                  placeholder="영화 제목 (예: 듄)"
+                  onChange={(e) =>
+                    setManual((m) => ({ ...m, title: e.target.value }))
+                  }
+                  autoComplete="off"
+                  autoFocus
+                />
+                <div className="add__manual-row">
+                  <input
+                    className="add__input"
+                    type="text"
+                    value={manual.year}
+                    placeholder="개봉 연도 (선택, 예: 2021)"
+                    inputMode="numeric"
+                    onChange={(e) =>
+                      setManual((m) => ({ ...m, year: e.target.value }))
+                    }
+                    autoComplete="off"
+                  />
+                  <input
+                    className="add__input"
+                    type="text"
+                    value={manual.genre}
+                    placeholder="장르 (선택, 예: SF · 모험)"
+                    onChange={(e) =>
+                      setManual((m) => ({ ...m, genre: e.target.value }))
+                    }
+                    autoComplete="off"
+                  />
+                </div>
+                <p className="add__manual-hint">
+                  포스터와 줄거리는 자동으로 채워지지 않아요.
+                </p>
+                <div className="add__manual-actions">
+                  <Button
+                    variant="ghost"
+                    type="button"
+                    onClick={() => {
+                      setManualMode(false)
+                      setError('')
+                    }}
+                  >
+                    검색으로 돌아가기
+                  </Button>
+                  <Button variant="primary" type="button" onClick={confirmManual}>
+                    이 영화로 등록
+                  </Button>
+                </div>
+              </div>
             ) : (
               // 검색창 + 후보 목록
               <div className="add__search">
@@ -301,7 +392,7 @@ export default function AddMovie() {
                       })}
                     {!searching &&
                       results.length === 0 &&
-                      query.trim().length >= 2 && (
+                      query.trim().length >= 1 && (
                         <li className="add__result add__result--info">
                           검색 결과가 없어요.
                         </li>
@@ -309,6 +400,17 @@ export default function AddMovie() {
                   </ul>
                 )}
               </div>
+            )}
+
+            {/* 검색/수동 모드가 아닐 때(=검색 중)만 "직접 입력" 안내를 보여 줍니다. */}
+            {!picked && !manualMode && (
+              <button
+                type="button"
+                className="add__manual-link"
+                onClick={openManual}
+              >
+                찾는 영화가 없나요? 직접 입력하기
+              </button>
             )}
           </div>
 

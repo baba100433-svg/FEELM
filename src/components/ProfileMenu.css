@@ -131,18 +131,24 @@
 
 .profile-pop__stat {
   flex: 1;
+  min-width: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 5px;
-  padding: 7px 8px;
+  padding: 7px 6px;
   border-radius: 12px;
   background: var(--sky-soft);
   color: var(--sky-deep);
   font-size: 0.8rem;
   font-weight: 600;
+  white-space: nowrap; /* "즐겨찾기 2"가 한 줄로 유지되도록 */
   cursor: pointer;
   transition: background-color 0.2s ease;
+}
+
+.profile-pop__stat svg {
+  flex-shrink: 0;
 }
 
 .profile-pop__stat:hover {

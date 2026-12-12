@@ -3,10 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { MOODS } from '../data/moods.js'
 import { DESIRES } from '../data/desires.js'
 import { buildPrescriptionCard, findMovie } from '../data/recommend.js'
-import {
-  savePrescription,
-  recordPrescriptionShare,
-} from '../services/userStore.js'
+import { savePrescription } from '../services/userStore.js'
 import Button from '../components/Button.jsx'
 import Logo from '../components/Logo.jsx'
 import './Prescription.css'
@@ -95,7 +92,7 @@ export default function Prescription() {
   const skipLoading = pick?.skipLoading === true
   const [loading, setLoading] = useState(!skipLoading)
 
-  // 저장/공유 후 사용자에게 보여 줄 짧은 안내 메시지
+  // 저장 후 사용자에게 보여 줄 짧은 안내 메시지
   const [toast, setToast] = useState('')
   // 토스트에 "프로필 보기" 버튼을 함께 보여 줄지
   const [toastLink, setToastLink] = useState(false)
@@ -142,30 +139,6 @@ export default function Prescription() {
       showToast('이미 저장한 처방전이에요 💾', true)
     } else {
       showToast('처방전을 저장했어요! 💊', true)
-    }
-  }
-
-  // "처방전 공유": 공유 API가 있으면 공유창을, 없으면 링크를 복사합니다.
-  // 어느 쪽이든 "추천을 나눈 행동"으로 기록해 공감 온도를 올립니다.
-  async function handleShare() {
-    const shareText = `FEELM이 추천한 오늘의 영화 처방: ${movie.title} (${movie.year})\n${movie.oneLiner}`
-    const shareData = { title: 'FEELM 오늘의 영화 처방', text: shareText }
-    try {
-      if (navigator.share) {
-        await navigator.share(shareData)
-        recordPrescriptionShare()
-        showToast('추천을 공유했어요! 공감 온도가 올랐어요 🔥')
-        return
-      }
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(shareText)
-        recordPrescriptionShare()
-        showToast('추천 내용을 복사했어요! 공감 온도가 올랐어요 🔥')
-        return
-      }
-      showToast('이 브라우저에서는 공유를 지원하지 않아요')
-    } catch {
-      // 사용자가 공유창을 닫으면(취소) 온도를 올리지 않고 조용히 넘어갑니다.
     }
   }
 
@@ -304,27 +277,31 @@ export default function Prescription() {
         </div>
       </article>
 
-      {/* 저장/공유 버튼 */}
+      {/* 저장 버튼 */}
       <div className="rx-actions">
         <Button variant="primary" onClick={handleSave}>
           💾 처방전 저장하기
-        </Button>
-        <Button variant="secondary" onClick={handleShare}>
-          🔗 추천 공유하기
         </Button>
       </div>
 
       {/* 하단 동작 버튼 */}
       <div className="rx-actions">
-        <Button variant="ghost" onClick={() => navigate('/result')}>
-          ← 추천으로 돌아가기
-        </Button>
+        {skipLoading ? (
+          // 마이페이지에서 "다시 보기"로 들어온 경우: 바로 돌아갈 수 있게.
+          <Button variant="ghost" onClick={() => navigate('/profile')}>
+            ← 마이페이지로 돌아가기
+          </Button>
+        ) : (
+          <Button variant="ghost" onClick={() => navigate('/result')}>
+            ← 추천으로 돌아가기
+          </Button>
+        )}
         <Button variant="ghost" onClick={() => navigate('/select')}>
           다시 처방받기
         </Button>
       </div>
 
-      {/* 저장/공유 안내 토스트 */}
+      {/* 저장 안내 토스트 */}
       {toast && (
         <div className="rx-toast" role="status" aria-live="polite">
           <span>{toast}</span>

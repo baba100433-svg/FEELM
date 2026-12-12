@@ -8,6 +8,8 @@ import Profile from './pages/Profile.jsx'
 import AddMovie from './pages/AddMovie.jsx'
 import Diary from './pages/Diary.jsx'
 import DiaryWrite from './pages/DiaryWrite.jsx'
+import About from './pages/About.jsx'
+import Search from './pages/Search.jsx'
 
 // 앱의 경로(라우트)를 정의하는 곳입니다.
 //   /        → 메인 페이지(Home)
@@ -28,6 +30,8 @@ export default function App() {
       <Route path="/add-movie" element={<AddMovie />} />
       <Route path="/diary" element={<Diary />} />
       <Route path="/diary/write" element={<DiaryWrite />} />
+      <Route path="/about" element={<About />} />
+      <Route path="/search" element={<Search />} />
     </Routes>
   )
 }

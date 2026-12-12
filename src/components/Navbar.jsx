@@ -7,7 +7,7 @@ import './Navbar.css'
 // - 왼쪽: FEELM 로고 + 슬로건
 // - 오른쪽: Home / Diary / About 메뉴 + 프로필 아이콘
 //
-// About는 아직 페이지가 없어 자리표시(disabled)로 둡니다.
+// About는 FEELM을 만든 개발자 소개 페이지(/about)로 연결됩니다.
 // 마이페이지(/profile)는 프로필 아이콘으로 들어갑니다.
 export default function Navbar() {
   return (
@@ -27,15 +27,20 @@ export default function Navbar() {
             Home
           </Link>
 
+          {/* Search: 영화 검색 + FEELM 감정 큐레이션 탐색 */}
+          <Link to="/search" className="navbar__link">
+            Search
+          </Link>
+
           {/* Diary: 날짜별로 처방받은 영화 + 감상 기록 */}
           <Link to="/diary" className="navbar__link">
             Diary
           </Link>
 
-          {/* About는 아직 준비 중 (추후 <Link to="/about"> 등으로 연결) */}
-          <button className="navbar__link navbar__link--soon" type="button" disabled>
+          {/* About: FEELM을 만든 개발자 소개 */}
+          <Link to="/about" className="navbar__link">
             About
-          </button>
+          </Link>
 
           {/* 프로필 아이콘(호버 시 요약 카드) → 마이페이지 */}
           <ProfileMenu />

@@ -190,8 +190,8 @@ export default function Profile() {
             </div>
 
             <p className="temp-card__desc">
-              다른 사람에게 도움이 되는 영화 추천을 나눌수록 온도가 올라가요.
-              처방전을 <strong>저장·공유</strong>하거나 영화를
+              다른 사람에게 도움이 되는 영화 추천을 모을수록 온도가 올라가요.
+              처방전을 <strong>저장</strong>하거나 영화를
               <strong> 즐겨찾기</strong>하면 조금씩 따뜻해져요.
             </p>
           </div>

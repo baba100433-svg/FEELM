@@ -210,6 +210,59 @@
   background: rgba(255, 90, 90, 0.08);
 }
 
+/* ───────── 직접 입력(수동) 모드 ───────── */
+.add__manual {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.add__manual-row {
+  display: flex;
+  gap: 8px;
+}
+
+.add__manual-row .add__input {
+  flex: 1;
+  min-width: 0;
+}
+
+.add__manual-hint {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.add__manual-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+/* "직접 입력하기" 안내 링크 (검색창 아래) */
+.add__manual-link {
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-lavender);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.add__manual-link:hover {
+  color: var(--color-lavender-soft);
+}
+
+@media (max-width: 520px) {
+  .add__manual-row {
+    flex-direction: column;
+  }
+}
+
 /* ───────── 고른 영화 미리보기 ───────── */
 .add__picked {
   position: relative;

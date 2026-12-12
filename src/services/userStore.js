@@ -25,11 +25,10 @@ const STORAGE_KEY = 'feelm.user'
 export const BASE_TEMPERATURE = 36.5 // 시작 온도
 const MAX_TEMPERATURE = 99.9 // 상한 (끝없이 오르지 않도록)
 
-// "추천을 공유하는 행동"별로 오르는 온도 (℃)
+// "추천을 모으는 행동"별로 오르는 온도 (℃)
 // 값은 조절 가능합니다. 큰 행동일수록 더 많이 오릅니다.
 export const TEMP_GAIN = {
-  save_prescription: 0.5, // 처방전 저장(= 나중에 공유할 추천을 남김)
-  share_prescription: 1.0, // 처방전 공유(가장 직접적인 "도움 주기")
+  save_prescription: 0.5, // 처방전 저장(= 도움이 될 추천을 남김)
   favorite_movie: 0.2, // 영화 즐겨찾기(추천 후보를 모음)
   // 영화 등록은 온도와 연동하지 않습니다.
   // (다른 사용자가 없는 현재 구조에서는 "도움"을 측정하기 어려워,
@@ -205,13 +204,6 @@ export function toggleFavorite(movieId) {
   next = withTempAction(next, 'favorite_movie') // 추천 후보를 모으는 행동 → 온도 소폭 상승
   writeUser(next)
   return true
-}
-
-// ----- 공개 API: 처방전 공유 -----
-
-// 처방전을 공유한 "행동"을 기록합니다(온도 상승). 실제 공유 UI는 화면에서 처리.
-export function recordPrescriptionShare() {
-  writeUser(withTempAction(readUser(), 'share_prescription'))
 }
 
 // ----- 공개 API: 내가 등록한 추천 영화 -----
