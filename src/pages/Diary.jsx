@@ -311,6 +311,13 @@ function MovieItem({ rx, onOpen }) {
 // 각 기록은 수정/삭제할 수 있고, 하단에서 새 기록을 추가합니다.
 function DiaryModal({ rx, onClose, onNew, onEdit }) {
   const entries = getDiaryEntries(rx.id)
+  // 삭제 확인 팝업에서 지울 기록의 id (null이면 팝업 닫힘)
+  const [confirmId, setConfirmId] = useState(null)
+
+  function confirmDelete() {
+    if (confirmId) removeDiaryEntry(rx.id, confirmId)
+    setConfirmId(null)
+  }
 
   return (
     <div className="dmodal-overlay" onClick={onClose}>
@@ -375,7 +382,7 @@ function DiaryModal({ rx, onClose, onNew, onEdit }) {
                   <button
                     type="button"
                     className="drec__btn drec__btn--del"
-                    onClick={() => removeDiaryEntry(rx.id, entry.id)}
+                    onClick={() => setConfirmId(entry.id)}
                   >
                     <Trash2 size={14} strokeWidth={2} /> 삭제
                   </button>
@@ -389,6 +396,41 @@ function DiaryModal({ rx, onClose, onNew, onEdit }) {
         <button type="button" className="dmodal__write" onClick={onNew}>
           <Plus size={16} strokeWidth={2.5} /> 새 기록 작성
         </button>
+
+        {/* 삭제 확인 팝업 */}
+        {confirmId && (
+          <div
+            className="dconfirm-overlay"
+            onClick={() => setConfirmId(null)}
+          >
+            <div
+              className="dconfirm"
+              role="alertdialog"
+              aria-modal="true"
+              aria-label="기록 삭제 확인"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <p className="dconfirm__title">이 기록을 삭제할까요?</p>
+              <p className="dconfirm__text">삭제한 기록은 되돌릴 수 없어요.</p>
+              <div className="dconfirm__actions">
+                <button
+                  type="button"
+                  className="dconfirm__btn dconfirm__btn--cancel"
+                  onClick={() => setConfirmId(null)}
+                >
+                  취소
+                </button>
+                <button
+                  type="button"
+                  className="dconfirm__btn dconfirm__btn--del"
+                  onClick={confirmDelete}
+                >
+                  삭제
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   )
