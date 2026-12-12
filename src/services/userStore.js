@@ -152,10 +152,15 @@ function withTempAction(user, type) {
 // 반환: { saved: boolean, alreadyExists: boolean }
 export function savePrescription(rx) {
   const user = readUser()
-  const exists = user.savedPrescriptions.some(
+  // 이미 같은 날 같은 영화의 처방전이 있으면 그 "기존 처방전"을 돌려줍니다.
+  // (다이어리 기록은 이 처방전 id를 기준으로 쌓이므로, 호출한 쪽이
+  //  항상 올바른 id를 받을 수 있게 entry를 함께 반환합니다.)
+  const existing = user.savedPrescriptions.find(
     (p) => p.date === rx.date && p.movieId === rx.movieId
   )
-  if (exists) return { saved: false, alreadyExists: true }
+  if (existing) {
+    return { saved: false, alreadyExists: true, entry: existing }
+  }
 
   const entry = {
     id: `${Date.now()}-${rx.movieId}`,
@@ -168,7 +173,7 @@ export function savePrescription(rx) {
   }
   next = withTempAction(next, 'save_prescription') // 저장은 온도를 올립니다.
   writeUser(next)
-  return { saved: true, alreadyExists: false }
+  return { saved: true, alreadyExists: false, entry }
 }
 
 export function removePrescription(id) {

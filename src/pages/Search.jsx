@@ -491,7 +491,10 @@ function MovieDetail({ movie, onClose }) {
   // 그 id로 기록 작성 페이지로 이동합니다. (기존 저장 함수 그대로 사용)
   function handleDiary() {
     const date = todayString()
-    savePrescription({
+    // 처방전을 저장(또는 이미 있으면 기존 것 재사용)하고, 그 "실제 id"로 이동합니다.
+    // 같은 날 이미 저장한 영화(예: 이전에 등록해 둔 패딩턴)는 새로 만들지 않고
+    // 기존 처방전을 그대로 쓰기 때문에, 그 처방전에 기록이 제대로 쌓입니다.
+    const result = savePrescription({
       date,
       dateKey: todayKey(),
       currentMood: curation?.moods?.[0] ?? '',
@@ -500,10 +503,9 @@ function MovieDetail({ movie, onClose }) {
       movieTitle: title,
       poster: poster || '',
     })
-    // savePrescription의 id 규칙과 동일하게 만들어 작성 페이지로 넘깁니다.
     navigate('/diary/write', {
       state: {
-        id: `${Date.now()}-${favId}`,
+        id: result.entry.id, // 저장(또는 기존) 처방전의 진짜 id
         movieTitle: title,
         poster: poster || '',
         date,
