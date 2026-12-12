@@ -236,14 +236,9 @@ function ExploreSection({ onSelect }) {
 }
 
 // ---------- 1) 지금 인기 있는 영화 (TMDB 실제 데이터) ----------
-// 자동 흐름 속도(px/초): 목록이 매초 이만큼씩 왼쪽으로 천천히 흘러갑니다.
-const MARQUEE_SPEED = 28
-
 function PopularRow({ onSelect }) {
   const [movies, setMovies] = useState([])
   const [loading, setLoading] = useState(true)
-  const rowRef = useRef(null) // 가로 스크롤 목록 element
-  const pausedRef = useRef(false) // 마우스 올림/누름 중이면 흐름 일시정지
 
   useEffect(() => {
     let alive = true
@@ -258,45 +253,6 @@ function PopularRow({ onSelect }) {
     }
   }, [])
 
-  // 목록을 끊김 없이 천천히 흘려보냅니다(마퀴).
-  // - 매 프레임 조금씩 왼쪽으로 스크롤합니다.
-  // - 목록 한 벌(절반) 길이를 지나면 그만큼 되돌려, 티 나지 않게 무한 반복합니다.
-  //   (아래에서 영화 목록을 두 번 이어 붙여 두었기 때문에 가능합니다.)
-  // - 마우스를 올리거나 포커스/터치가 들어오면 멈춥니다.
-  // - "동작 줄이기"(prefers-reduced-motion)를 켠 사용자에게는 흐름을 멈추는 대신
-  //   속도를 늦춰, 어느 기기에서나 인기 영화가 자연스럽게 흐르도록 합니다.
-  useEffect(() => {
-    if (loading || movies.length <= 1) return
-
-    const reduceMotion = window.matchMedia?.(
-      '(prefers-reduced-motion: reduce)'
-    ).matches
-    const speed = reduceMotion ? MARQUEE_SPEED * 0.5 : MARQUEE_SPEED
-
-    let raf = 0
-    let last = performance.now()
-
-    const tick = (now) => {
-      const el = rowRef.current
-      // 탭이 백그라운드였다가 돌아오면 dt가 커져 크게 튈 수 있어 상한을 둡니다.
-      const dt = Math.min((now - last) / 1000, 0.1)
-      last = now
-
-      if (el && !pausedRef.current) {
-        el.scrollLeft += speed * dt
-        // 목록은 2벌이므로, 전체 폭의 절반이 한 벌의 길이입니다.
-        const half = el.scrollWidth / 2
-        if (half > 0 && el.scrollLeft >= half) {
-          el.scrollLeft -= half // 자연스럽게 처음 위치로 되감기
-        }
-      }
-      raf = requestAnimationFrame(tick)
-    }
-
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [loading, movies.length])
-
   // TMDB 키가 없거나 결과가 없으면, 실제 데이터가 아니므로 섹션을 숨깁니다.
   // (인기 순위인 척 가짜로 채우지 않습니다.)
   if (!hasTmdbKey) return null
@@ -304,7 +260,13 @@ function PopularRow({ onSelect }) {
 
   // 끊김 없는 무한 흐름을 위해 같은 목록을 두 번 이어 붙입니다.
   // (뒤쪽 복제본은 접근성 트리에서 제외해 중복 안내를 막습니다.)
+  // 흐름은 순수 CSS 애니메이션(transform)으로 처리합니다. 자바스크립트로
+  // 매 프레임 스크롤을 조절하지 않아, 어떤 브라우저/기기에서도 안정적으로 움직입니다.
   const loopMovies = loading ? [] : [...movies, ...movies]
+
+  // 카드 수에 비례해 애니메이션 시간을 정합니다(= 속도를 일정하게 유지).
+  // 한 벌(movies.length)당 약 2.4초.
+  const duration = Math.max(8, movies.length * 2.4)
 
   return (
     <section className="explore__section">
@@ -316,54 +278,40 @@ function PopularRow({ onSelect }) {
       {loading ? (
         <p className="search__status">인기 영화를 불러오는 중…</p>
       ) : (
-        <ul
-          className="explore__rank-row explore__rank-row--marquee"
-          aria-label="인기 영화 TOP 10"
-          ref={rowRef}
-          onMouseEnter={() => {
-            pausedRef.current = true
-          }}
-          onMouseLeave={() => {
-            pausedRef.current = false
-          }}
-          onFocusCapture={() => {
-            pausedRef.current = true
-          }}
-          onBlurCapture={() => {
-            pausedRef.current = false
-          }}
-          onTouchStart={() => {
-            pausedRef.current = true
-          }}
-        >
-          {loopMovies.map((m, i) => {
-            const rank = (i % movies.length) + 1 // 복제본도 같은 순위 표시
-            const isClone = i >= movies.length
-            return (
-              <li
-                key={`${m.tmdbId}-${i}`}
-                className="rank-card-wrap"
-                aria-hidden={isClone ? 'true' : undefined}
-              >
-                <button
-                  type="button"
-                  className="rank-card"
-                  onClick={() => onSelect(m)}
-                  aria-label={`${rank}위 ${m.title}`}
-                  tabIndex={isClone ? -1 : undefined}
+        <div className="marquee" aria-label="인기 영화 TOP 10" role="list">
+          <ul
+            className="marquee__track"
+            style={{ animationDuration: `${duration}s` }}
+          >
+            {loopMovies.map((m, i) => {
+              const rank = (i % movies.length) + 1 // 복제본도 같은 순위 표시
+              const isClone = i >= movies.length
+              return (
+                <li
+                  key={`${m.tmdbId}-${i}`}
+                  className="rank-card-wrap"
+                  aria-hidden={isClone ? 'true' : undefined}
                 >
-                  <span className="rank-card__num" aria-hidden="true">
-                    {rank}
-                  </span>
-                  <span className="rank-card__poster">
-                    <img src={m.poster} alt={`${m.title} 포스터`} />
-                  </span>
-                  <span className="rank-card__title">{m.title}</span>
-                </button>
-              </li>
-            )
-          })}
-        </ul>
+                  <button
+                    type="button"
+                    className="rank-card"
+                    onClick={() => onSelect(m)}
+                    aria-label={`${rank}위 ${m.title}`}
+                    tabIndex={isClone ? -1 : undefined}
+                  >
+                    <span className="rank-card__num" aria-hidden="true">
+                      {rank}
+                    </span>
+                    <span className="rank-card__poster">
+                      <img src={m.poster} alt={`${m.title} 포스터`} />
+                    </span>
+                    <span className="rank-card__title">{m.title}</span>
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
       )}
     </section>
   )

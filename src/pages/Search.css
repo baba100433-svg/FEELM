@@ -583,15 +583,50 @@
   border-radius: 999px;
 }
 
-/* 자동으로 흐르는 인기 영화 줄: 스크롤바를 숨기고, 넘김 애니메이션이
-   튀지 않도록 스냅을 끕니다. (스크롤 자체는 자바스크립트가 움직입니다) */
-.explore__rank-row--marquee {
-  scroll-snap-type: none;
-  scroll-behavior: auto; /* 매 프레임 scrollLeft를 직접 조절하므로 smooth 금지 */
-  scrollbar-width: none; /* Firefox */
+/* ───────── 자동으로 흐르는 인기 영화 줄 (순수 CSS 마퀴) ─────────
+   바깥(.marquee)은 넘치는 부분을 숨기고, 안쪽 트랙(.marquee__track)을
+   CSS 애니메이션으로 왼쪽으로 계속 이동시킵니다.
+   목록을 2벌 이어 붙였기 때문에 -50%까지 가면 처음과 똑같은 지점이라
+   무한 반복해도 끊김이 없습니다. (자바스크립트 없이 동작) */
+.marquee {
+  overflow: hidden;
+  padding: 4px 0 var(--space-2);
 }
-.explore__rank-row--marquee::-webkit-scrollbar {
-  display: none; /* Chrome/Safari */
+
+.marquee__track {
+  list-style: none;
+  display: flex;
+  gap: var(--space-3);
+  width: max-content; /* 카드들이 줄바꿈 없이 한 줄로 쭉 늘어서도록 */
+  animation-name: marquee-scroll;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.marquee__track > li {
+  flex: 0 0 auto;
+}
+
+/* 마우스를 올리면 잠시 멈춥니다. */
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%); /* 한 벌 길이만큼 이동 = 처음과 동일 지점 */
+  }
+}
+
+/* "동작 줄이기"를 켠 사용자는 속도를 늦춰 부담을 줄입니다(완전히 멈추지 않음). */
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    animation-duration: 80s !important;
+  }
 }
 
 /* ───────── 1) 인기 영화 순위 카드 ───────── */
