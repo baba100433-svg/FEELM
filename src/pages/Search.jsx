@@ -263,25 +263,27 @@ function PopularRow({ onSelect }) {
   // - 목록 한 벌(절반) 길이를 지나면 그만큼 되돌려, 티 나지 않게 무한 반복합니다.
   //   (아래에서 영화 목록을 두 번 이어 붙여 두었기 때문에 가능합니다.)
   // - 마우스를 올리거나 포커스/터치가 들어오면 멈춥니다.
-  // - "동작 줄이기"(prefers-reduced-motion)를 켠 사용자는 흐름을 끕니다.
+  // - "동작 줄이기"(prefers-reduced-motion)를 켠 사용자에게는 흐름을 멈추는 대신
+  //   속도를 늦춰, 어느 기기에서나 인기 영화가 자연스럽게 흐르도록 합니다.
   useEffect(() => {
     if (loading || movies.length <= 1) return
 
     const reduceMotion = window.matchMedia?.(
       '(prefers-reduced-motion: reduce)'
     ).matches
-    if (reduceMotion) return
+    const speed = reduceMotion ? MARQUEE_SPEED * 0.5 : MARQUEE_SPEED
 
     let raf = 0
     let last = performance.now()
 
     const tick = (now) => {
       const el = rowRef.current
-      const dt = (now - last) / 1000 // 지난 시간(초)
+      // 탭이 백그라운드였다가 돌아오면 dt가 커져 크게 튈 수 있어 상한을 둡니다.
+      const dt = Math.min((now - last) / 1000, 0.1)
       last = now
 
       if (el && !pausedRef.current) {
-        el.scrollLeft += MARQUEE_SPEED * dt
+        el.scrollLeft += speed * dt
         // 목록은 2벌이므로, 전체 폭의 절반이 한 벌의 길이입니다.
         const half = el.scrollWidth / 2
         if (half > 0 && el.scrollLeft >= half) {

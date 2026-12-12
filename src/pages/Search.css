@@ -587,6 +587,7 @@
    튀지 않도록 스냅을 끕니다. (스크롤 자체는 자바스크립트가 움직입니다) */
 .explore__rank-row--marquee {
   scroll-snap-type: none;
+  scroll-behavior: auto; /* 매 프레임 scrollLeft를 직접 조절하므로 smooth 금지 */
   scrollbar-width: none; /* Firefox */
 }
 .explore__rank-row--marquee::-webkit-scrollbar {
