@@ -277,12 +277,15 @@ export default function Prescription() {
         </div>
       </article>
 
-      {/* 저장 버튼 */}
-      <div className="rx-actions">
-        <Button variant="primary" onClick={handleSave}>
-          💾 처방전 저장하기
-        </Button>
-      </div>
+      {/* 저장 버튼: 마이페이지에서 "다시 보기"로 연 경우(skipLoading)엔
+          이미 저장된 처방전이므로 중복 저장을 막기 위해 숨깁니다. */}
+      {!skipLoading && (
+        <div className="rx-actions">
+          <Button variant="primary" onClick={handleSave}>
+            💾 처방전 저장하기
+          </Button>
+        </div>
+      )}
 
       {/* 하단 동작 버튼 */}
       <div className="rx-actions">
